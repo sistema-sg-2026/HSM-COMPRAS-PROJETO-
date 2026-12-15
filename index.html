@@ -706,7 +706,7 @@ tr:hover .pct-badge, tr:hover .tag{ transform:scale(1.06); }
           </div>
           <div class="panel admin-only">
             <h3>Controle de Consumo (mensal)</h3>
-            <p style="font-size:12.5px;color:var(--ink-soft);margin-top:0;">Envie todo mês a planilha de consumo em <b>Excel (.xls / .xlsx)</b> — o relatório de saída de materiais. A ferramenta soma a quantidade consumida por produto e cruza com a quantidade comprada. (O .txt "Paciente e Consumo" antigo também continua aceito.)</p>
+            <p style="font-size:12.5px;color:var(--ink-soft);margin-top:0;">Envie todo mês a planilha de consumo em <b>Excel (.xls / .xlsx)</b> — o relatório de saída de materiais. A ferramenta soma a quantidade consumida por produto e cruza com a quantidade comprada. Também aceita o <b>.txt</b> do jeito que o sistema exporta (não precisa converter).</p>
             <div class="upload-zone" id="uploadZoneConsumo">
               <h4>Arraste o arquivo de consumo aqui</h4>
               <p>ou clique para selecionar (.xls / .xlsx)</p>
@@ -1401,6 +1401,7 @@ function parseConsumoTxt(text){
   const header = lines[0].split(';').map(h=>h.trim().toUpperCase());
   const idx = {};
   header.forEach((h,i)=>{ idx[h]=i; });
+  if('DATASAIDA' in idx && 'QUANT' in idx && 'NM_PRODUTO' in idx) return parseConsumoTxtRelatorio(lines, idx);
   const need = ['DTMOVIMENTO','NM_TIPO','NM_COMERCIAL','NM_GENERICO','QT_ITEM','PERIODO'];
   for(const col of need){
     if(!(col in idx)) throw new Error('Coluna "'+col+'" não encontrada — confira se este é o arquivo de Paciente e Consumo.');
@@ -1419,6 +1420,26 @@ function parseConsumoTxt(text){
     const qty = parseFloat((parts[idx.QT_ITEM]||'0').replace(',', '.'));
     const un = hasUnidadeCol ? (parts[idx.NM_UNIDADE]||'').trim().toLowerCase() || '—' : '—';
     ag.add(tipo, parts[idx.NM_GENERICO], parts[idx.NM_COMERCIAL], qty, (parts[idx.PERIODO]||'').trim(), un);
+  }
+  return ag.result();
+}
+
+/* TXT no layout do relatório de saídas (NM_PACIENTE;...;DATASAIDA;...;QUANT;...;NM_PRODUTO;...), igual ao Excel. */
+function parseConsumoTxtRelatorio(lines, idx){
+  const ag = consumoAggregator();
+  const g = (p,k)=> (k in idx && p[idx[k]]!==undefined) ? p[idx[k]].trim() : '';
+  const maxCol = Math.max(idx.DATASAIDA, idx.QUANT, idx.NM_PRODUTO);
+  for(let li=1; li<lines.length; li++){
+    const line = lines[li];
+    if(!line) continue;
+    const p = line.split(';');
+    if(p.length <= maxCol) continue;
+    const tipo = (g(p,'NM_PACIENTE') || g(p,'ID_PACIENTE')) ? 'Paciente' : 'Consumo Interno';
+    const qty = parseFloat(g(p,'QUANT').replace(',', '.'));
+    const m = g(p,'DATASAIDA').match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    const periodo = m ? m[3]+m[2].padStart(2,'0') : '';
+    const un = g(p,'NM_UNIDADE').toLowerCase() || '—';
+    ag.add(tipo, g(p,'NM_PRODUTO'), g(p,'NM_COMERCIAL'), qty, periodo, un);
   }
   return ag.result();
 }
