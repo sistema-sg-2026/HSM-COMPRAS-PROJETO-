@@ -5,8 +5,8 @@ do HTML antigo (que fica só no seu computador) e sobe como 3 lotes iniciais ('h
 Usa o LOGIN DO ADMIN (e-mail + senha) com a chave pública — não precisa de service_role.
 Só Python 3 padrão, sem instalar nada.
 
-  python3 supabase/migrar.py painel_compras.html --dry-run      # só confere os totais, não envia
-  SUPABASE_ADMIN_EMAIL=voce@x.com python3 supabase/migrar.py painel_compras.html   # pede a senha
+  python3 supabase/ferramentas/migrar.py painel_compras.html --dry-run      # só confere os totais, não envia
+  SUPABASE_ADMIN_EMAIL=voce@x.com python3 supabase/ferramentas/migrar.py painel_compras.html   # pede a senha
   ... --recarregar    # apaga e reenvia os lotes 'hist' (por padrão, os que já existem são pulados)
 """
 import getpass, json, os, re, sys, urllib.request, urllib.error

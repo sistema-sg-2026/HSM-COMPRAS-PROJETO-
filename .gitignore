@@ -9,6 +9,7 @@ lotes*.json
 payload*.json
 .env
 .env.*
+!.env.example
 senha*.txt
 .vercel
 node_modules/
