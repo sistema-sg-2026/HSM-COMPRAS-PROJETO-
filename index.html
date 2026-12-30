@@ -674,6 +674,57 @@ table.detail tbody tr:hover, table.alerts tbody tr:hover, table.batches tbody tr
 ::-webkit-scrollbar{ width:9px; height:9px; } ::-webkit-scrollbar-thumb{ background:#D9B8B3; border-radius:9px; } ::-webkit-scrollbar-track{ background:transparent; }
 /* fundo da página com brilho suave */
 body{ background:radial-gradient(900px 480px at 85% -5%, #FBE9E6 0%, transparent 60%), var(--bg); background-attachment:fixed; }
+
+/* ---- versão compacta: tudo um pouco menor para caber melhor em notebooks ---- */
+body{ font-size:14px; }
+.app{ padding:10px; gap:10px; }
+.sidebar{ width:196px; flex:0 0 196px; top:10px; height:calc(100vh - 20px); padding:16px 12px; border-radius:20px; }
+.brand{ padding-bottom:12px; margin-bottom:10px; }
+.brand-logo{ width:42px !important; margin-bottom:6px !important; }
+.brand h1{ font-size:19px; }
+.brand .kicker{ font-size:10px; } .brand-sub{ font-size:11px; }
+.nav button{ padding:8px 11px; font-size:13.5px; border-radius:12px; }
+.nav button svg{ width:14px; height:14px; }
+.nav-label{ font-size:9.5px; padding:10px 10px 3px; }
+.sidebar-foot{ font-size:10.5px; padding:10px; }
+.sidebar-foot .btn.secondary{ font-size:10.5px !important; padding:3px 9px !important; }
+.topbar{ top:10px; padding:9px 16px; gap:12px; border-radius:18px; }
+.topbar h2{ font-size:18px; }
+.filters{ gap:8px; }
+.filter-btn{ font-size:12px; padding:6px 10px; min-width:0; }
+.date-range label{ font-size:11px; }
+.date-range input[type=date]{ font-size:11.5px; padding:5px 7px; }
+.quick-chips button{ font-size:11px; padding:5px 10px; }
+.btn{ font-size:12px; padding:7px 12px; }
+.main{ gap:10px; }
+.content{ padding:2px 0 40px; }
+.kpis, .grid{ gap:12px; }
+.kpis{ grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); margin-bottom:12px; }
+.kpi{ padding:12px 14px 12px 18px; border-radius:16px; }
+.kpi::after{ width:4px; top:10px; bottom:10px; }
+.kpi .label{ font-size:12px; margin-bottom:4px; }
+.kpi .value{ font-size:clamp(17px,1.45vw,21px); }
+.kpi .sub, .kpi-flag{ font-size:11px; }
+.panel{ padding:13px 16px 10px; border-radius:16px; }
+.panel h3{ font-size:14.5px; margin-bottom:10px; padding-bottom:8px; }
+.panel h3::before{ height:14px; }
+.chart-wrap{ height:280px; } .chart-wrap.tall{ height:330px; }
+.hero{ padding:16px 20px 18px; border-radius:20px; margin-bottom:12px; }
+.hero .hello{ font-size:13px; }
+.hero h2{ font-size:clamp(20px,2vw,26px); }
+.hero .chips{ margin:8px 0 12px; gap:6px; }
+.hero .chip{ font-size:11.5px; padding:4px 12px; }
+.hero .tiles{ gap:10px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
+.hero .tile{ padding:10px 14px; border-radius:14px; }
+.hero .tile span{ font-size:11.5px; margin-bottom:2px; }
+.hero .tile b{ font-size:clamp(17px,1.5vw,21px); }
+.hero .hero-mark{ max-height:170px; }
+table.detail, table.alerts, table.batches{ font-size:12.5px; }
+table.detail th, table.alerts th, table.batches th{ font-size:10.5px; padding:8px 9px; }
+table.detail td, table.alerts td, table.batches td{ padding:8px 9px; }
+.pct-badge{ font-size:11px; padding:2px 9px; }
+.upload-zone{ padding:20px; }
+.view .section-note{ font-size:11.5px; }
 </style>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://ioephnjmzwlypnvbtlpl.supabase.co; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%236E1B16%27/%3E%3Cpath d=%27M16 5c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 2 3 0z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
