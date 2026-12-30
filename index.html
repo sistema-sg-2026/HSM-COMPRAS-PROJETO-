@@ -641,6 +641,39 @@ table.detail, table.alerts, table.batches{ font-size:14px; }
   .brand{ text-align:center; }
   .brand-logo{ margin:0 auto 10px; width:52px; }
 }
+
+/* ---- acabamento geral do layout ---- */
+.content{ max-width:1560px; width:100%; margin:0 auto; }
+.kpis, .grid{ gap:16px; }
+.nav-label{ font-size:10.5px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.55); padding:14px 12px 4px; }
+.nav-label:first-child{ padding-top:2px; }
+@media (max-width:860px){ .nav-label{ display:none; } }
+.panel h3{ display:flex; align-items:center; gap:10px; }
+.panel h3::before{ content:''; width:4px; height:16px; border-radius:4px; background:var(--teal); flex:0 0 auto; }
+.kpi{ background:linear-gradient(180deg,#fff 0%,#FFFBFA 100%); }
+.kpi .label{ color:var(--ink-soft); }
+/* filtros em "pílulas" */
+.quick-chips{ background:var(--line-soft); padding:3px; border-radius:14px; gap:2px; }
+.quick-chips button{ border:0; padding:6px 13px; border-radius:11px; background:transparent; }
+.quick-chips button:hover, .quick-chips button.sel{ background:#fff; color:var(--teal-dark); box-shadow:0 2px 6px rgba(80,18,14,.12); }
+.filter-btn{ background:#fff; box-shadow:0 1px 2px rgba(36,22,21,.05); }
+.filter-btn:hover{ transform:translateY(-1px); box-shadow:0 4px 10px rgba(80,18,14,.12); }
+.filter-btn{ transition:transform .2s var(--spring), box-shadow .2s, border-color .15s; }
+/* tabelas */
+table.detail thead th, table.alerts thead th, table.batches thead th{ background:#FBF3F2; }
+table.detail th:first-child, table.alerts th:first-child, table.batches th:first-child{ border-top-left-radius:10px; }
+table.detail th:last-child, table.alerts th:last-child, table.batches th:last-child{ border-top-right-radius:10px; }
+table.detail td, table.alerts td, table.batches td{ padding-top:11px; padding-bottom:11px; }
+table.detail tbody tr:nth-child(even), table.alerts tbody tr:nth-child(even), table.batches tbody tr:nth-child(even){ background:#FEFBFA; }
+table.detail tbody tr:hover, table.alerts tbody tr:hover, table.batches tbody tr:hover{ background:var(--teal-pale); }
+.pct-badge{ padding:3px 11px; font-size:12px; }
+.search-box input, .tabela-toolbar input{ border-radius:999px; padding:9px 16px; }
+.search-box input:focus{ outline:none; border-color:var(--teal); box-shadow:var(--ring); }
+/* rolagem discreta */
+*{ scrollbar-width:thin; scrollbar-color:#D9B8B3 transparent; }
+::-webkit-scrollbar{ width:9px; height:9px; } ::-webkit-scrollbar-thumb{ background:#D9B8B3; border-radius:9px; } ::-webkit-scrollbar-track{ background:transparent; }
+/* fundo da página com brilho suave */
+body{ background:radial-gradient(900px 480px at 85% -5%, #FBE9E6 0%, transparent 60%), var(--bg); background-attachment:fixed; }
 </style>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://ioephnjmzwlypnvbtlpl.supabase.co; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%236E1B16%27/%3E%3Cpath d=%27M16 5c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 2 3 0z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
@@ -691,11 +724,14 @@ table.detail, table.alerts, table.batches{ font-size:14px; }
       <div class="brand-sub">Painel de Compras</div>
     </div>
     <nav class="nav" id="nav">
+      <div class="nav-label">Monitoramento</div>
       <button data-view="geral" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>Visão Geral</button>
       <button data-view="analise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="4" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="20" y1="20" x2="20" y2="14"/></svg>Análise Mensal</button>
+      <div class="nav-label">Compras</div>
       <button data-view="fornecedores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg>Fornecedores</button>
       <button data-view="insumos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Insumos</button>
       <button data-view="tabela"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/></svg>Tabela Detalhada</button>
+      <div class="nav-label">Operação</div>
       <button data-view="consumo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>Controle de Consumo</button>
       <button data-view="dados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 0 1-1-9.9A6 6 0 0 1 17.5 8H18a4 4 0 0 1 0 8h-1"/><polyline points="12 12 12 21"/><polyline points="9 15 12 12 15 15"/></svg>Dados &amp; Upload</button>
     </nav>
