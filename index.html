@@ -458,6 +458,119 @@ tr:hover .pct-badge, tr:hover .tag{ transform:scale(1.06); }
 @supports (padding:max(0px)){
   .sidebar{ padding-left:max(12px, env(safe-area-inset-left)); padding-right:max(12px, env(safe-area-inset-right)); }
 }
+
+/* ============================================================
+   LAYOUT 2.0 — barra lateral flutuante, topo em cartão, faixa de destaque,
+   cartões arredondados e animações (mesmas cores do painel)
+   ============================================================ */
+:root{ --r-lg:20px; --r-md:14px; --spring:cubic-bezier(.34,1.56,.64,1); }
+.app{ padding:12px; gap:12px; align-items:flex-start; }
+.sidebar{
+  top:12px; height:calc(100vh - 24px); border-radius:22px; padding:20px 14px;
+  background:linear-gradient(180deg,#7C201A 0%,#6E1B16 45%,#531310 100%);
+  box-shadow:0 14px 34px rgba(80,18,14,.28), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.brand{ padding-bottom:16px; margin-bottom:14px; border-bottom:1px solid rgba(255,255,255,.14); }
+.nav{ gap:4px; }
+.nav button{
+  padding:11px 13px; border-radius:14px; transition:background .18s ease, color .18s ease, transform .22s var(--spring), box-shadow .18s ease;
+}
+.nav button:hover{ transform:translateX(4px); background:rgba(255,255,255,.10); }
+.nav button:active{ transform:translateX(2px) scale(.96); }
+.nav button.active{
+  background:#fff; color:var(--teal-dark); transform:translateX(4px);
+  box-shadow:0 6px 16px rgba(0,0,0,.22), 0 0 0 2px rgba(224,160,110,.75);
+  animation:navPop .55s var(--spring);
+}
+.nav button.active::before{ display:none; }
+.nav button.active svg{ animation:iconHop .6s var(--spring); color:var(--teal); }
+.nav button svg{ transition:transform .22s var(--spring); }
+.nav button:hover svg{ transform:scale(1.18) rotate(-6deg); }
+@keyframes navPop{ 0%{ transform:translateX(-6px) scale(.9); } 45%{ transform:translateX(9px) scale(1.06); } 75%{ transform:translateX(2px) scale(.99); } 100%{ transform:translateX(4px) scale(1); } }
+@keyframes iconHop{ 0%{ transform:translateY(0); } 30%{ transform:translateY(-6px) rotate(-10deg); } 60%{ transform:translateY(1px) rotate(4deg); } 100%{ transform:none; } }
+.sidebar-foot{ border:0; background:rgba(255,255,255,.08); border-radius:16px; padding:12px 12px 14px; }
+.sidebar-foot .btn.secondary{ background:rgba(255,255,255,.10); color:#fff; border-color:rgba(255,255,255,.22); border-radius:10px; }
+.sidebar-foot .btn.secondary:hover{ background:rgba(255,255,255,.2); }
+.main{ gap:14px; }
+.topbar{
+  top:12px; border:1px solid var(--line); border-radius:var(--r-lg); padding:12px 20px;
+  box-shadow:0 4px 18px rgba(36,22,21,.07); animation:fadeUp .5s var(--ease) both;
+}
+.content{ padding:4px 2px 60px; }
+.kpi, .panel{ border-radius:var(--r-lg); }
+.kpi{ position:relative; overflow:hidden; border-left-width:1px; padding:16px 18px 16px 22px; transition:transform .25s var(--spring), box-shadow .2s ease; }
+.kpi::after{ content:''; position:absolute; left:0; top:12px; bottom:12px; width:5px; border-radius:0 6px 6px 0; background:var(--teal); }
+.kpi.gold::after{ background:var(--gold); }
+.kpi:hover{ transform:translateY(-5px); box-shadow:0 14px 28px rgba(80,18,14,.14); }
+.panel{ transition:transform .25s var(--spring), box-shadow .2s ease; }
+.panel:hover{ transform:translateY(-2px); }
+.table-scroll, .upload-zone, .section-note, .search-summary, .dq-note{ border-radius:var(--r-md); }
+.filter-btn, .btn, .date-range input[type=date], .quick-chips button{ border-radius:12px; }
+.btn{ transition:transform .2s var(--spring), box-shadow .2s ease, background .15s ease, border-color .15s ease; }
+.btn:hover{ transform:translateY(-2px); box-shadow:0 8px 16px rgba(80,18,14,.18); }
+.btn:active{ transform:scale(.95); box-shadow:none; }
+.type-toggle button{ transition:transform .2s var(--spring), background .15s ease; border-radius:12px; }
+.type-toggle button:active{ transform:scale(.93); }
+.type-toggle button.sel{ animation:navPop .45s var(--spring); }
+.quick-chips button{ transition:transform .2s var(--spring), background .15s ease; }
+.quick-chips button:active{ transform:scale(.92); }
+table.detail tbody tr, table.batches tbody tr, table.alerts tbody tr{ transition:background .15s ease; }
+.upload-zone{ transition:transform .25s var(--spring), border-color .15s, background .15s; }
+.upload-zone:hover{ transform:translateY(-3px); }
+.pct-badge, .tag{ transition:transform .2s var(--spring); }
+.pct-badge:hover, .tag:hover{ transform:scale(1.08); }
+.toast{ border-radius:14px; transition:opacity .25s, transform .35s var(--spring); transform:translateY(16px) scale(.96); }
+.toast.show{ transform:none; }
+
+/* faixa de destaque da Visão Geral */
+.hero{
+  position:relative; overflow:hidden; border-radius:24px; padding:22px 26px 24px; margin-bottom:16px; color:#fff;
+  background:linear-gradient(120deg,#6E1B16 0%,#A32B24 62%,#B5551E 100%);
+  box-shadow:0 14px 32px rgba(110,27,22,.28); animation:popIn .55s var(--ease) both;
+}
+.hero::before, .hero::after{ content:''; position:absolute; border-radius:50%; background:rgba(255,255,255,.07); }
+.hero::before{ width:260px; height:260px; right:-70px; top:-110px; }
+.hero::after{ width:170px; height:170px; right:150px; bottom:-110px; background:rgba(255,255,255,.05); }
+.hero .hello{ font-size:13px; opacity:.85; margin:0 0 2px; }
+.hero h2{ font-size:28px; margin:0; font-weight:600; color:#fff; }
+.hero .chips{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 16px; position:relative; z-index:1; }
+.hero .chip{ background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:3px 12px; font-size:12px; font-weight:600; }
+.hero .tiles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; position:relative; z-index:1; }
+.hero .tile{
+  background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:12px 16px;
+  backdrop-filter:blur(2px); transition:transform .25s var(--spring), background .2s;
+  animation:fadeUp .6s var(--ease) both;
+}
+.hero .tile:nth-child(2){ animation-delay:.06s; } .hero .tile:nth-child(3){ animation-delay:.12s; } .hero .tile:nth-child(4){ animation-delay:.18s; }
+.hero .tile:hover{ transform:translateY(-4px) scale(1.02); background:rgba(255,255,255,.18); }
+.hero .tile span{ display:block; font-size:12px; opacity:.88; margin-bottom:4px; }
+.hero .tile b{ font-family:'Newsreader',Georgia,serif; font-size:26px; font-weight:600; line-height:1.1; }
+
+/* prévia de envio e diálogos */
+.modal-back{ position:fixed; inset:0; z-index:9998; background:rgba(36,22,21,.45); display:flex; align-items:center; justify-content:center; padding:16px; animation:fadeIn .18s ease both; backdrop-filter:blur(2px); }
+.modal-back.out{ opacity:0; transition:opacity .18s; }
+.modal-card{ background:#fff; border-radius:22px; padding:22px 24px; width:100%; max-width:520px; max-height:88vh; overflow:auto; box-shadow:0 24px 60px rgba(0,0,0,.3); animation:popIn .32s var(--spring) both; }
+.modal-card h3{ margin:0 0 12px; font-size:20px; }
+table.prev{ width:100%; border-collapse:collapse; font-size:13.5px; }
+table.prev th{ text-align:left; color:var(--ink-soft); font-weight:600; padding:6px 10px 6px 0; width:44%; vertical-align:top; }
+table.prev td{ padding:6px 0; font-weight:600; word-break:break-word; }
+.prev-warn{ margin-top:12px; padding:10px 12px; border-radius:12px; background:var(--gold-pale); color:#7A3A10; font-size:12.5px; line-height:1.45; }
+.prev-warn.err{ background:#FBE3E0; color:#8A1F17; }
+.modal-actions{ display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+.audit-cols{ display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:16px; }
+.audit-cols h4{ margin:0 0 6px; font-size:13.5px; color:var(--ink-soft); }
+@media (max-width:900px){ .audit-cols{ grid-template-columns:1fr; } }
+
+@media (max-width:860px){
+  .app{ padding:0; gap:0; align-items:stretch; }
+  .sidebar{ top:0; height:auto; border-radius:0 0 18px 18px; }
+  .brand{ padding-bottom:0; margin-bottom:0; border:0; }
+  .nav button:hover, .nav button.active{ transform:none; }
+  .topbar{ top:0; border-radius:0 0 18px 18px; }
+  .main{ gap:8px; }
+  .hero{ border-radius:18px; padding:16px; } .hero h2{ font-size:22px; }
+}
+@media (prefers-reduced-motion:reduce){ *, *::before, *::after{ animation:none !important; transition:none !important; } }
 </style>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://ioephnjmzwlypnvbtlpl.supabase.co; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%236E1B16%27/%3E%3Cpath d=%27M16 5c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 2 3 0z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
@@ -482,7 +595,7 @@ tr:hover .pct-badge, tr:hover .tag{ transform:scale(1.06); }
       <a href="#" id="linkBack">Voltar</a>
     </form>
     <form id="newPassForm" style="display:none;">
-      <label>Nova senha (mín. 8 caracteres)<input type="password" id="newPass" autocomplete="new-password" required></label>
+      <label>Nova senha (mín. 12 caracteres)<input type="password" id="newPass" autocomplete="new-password" required></label>
       <button class="btn" type="submit">Salvar senha</button>
     </form>
     <div id="loginMsg" class="ov-msg"></div>
@@ -520,6 +633,7 @@ tr:hover .pct-badge, tr:hover .tag{ transform:scale(1.06); }
       <span id="refreshLabel" style="display:block;margin-top:6px;"></span>
       <button class="btn secondary" id="btnRefresh" style="display:none;margin-top:6px;margin-right:6px;padding:4px 10px;font-size:11px;">Atualizar dados</button>
       <button class="btn secondary" id="btnAdminLogin" style="display:none;margin-top:6px;padding:4px 10px;font-size:11px;">Entrar (administrador)</button>
+      <button class="btn secondary" id="btnChangePass" style="display:none;margin-top:6px;margin-right:6px;padding:4px 10px;font-size:11px;">Trocar senha</button>
       <button class="btn secondary" id="btnLogout" style="display:none;margin-top:6px;padding:4px 10px;font-size:11px;">Sair</button>
     </div>
   </aside>
@@ -549,6 +663,17 @@ tr:hover .pct-badge, tr:hover .tag{ transform:scale(1.06); }
     <div class="content">
 
       <div class="view active" id="view-geral">
+        <div class="hero" id="hero">
+          <p class="hello" id="heroHello">Olá</p>
+          <h2>Painel de Compras — Hospital São Marcos</h2>
+          <div class="chips"><span class="chip" id="heroData">—</span><span class="chip" id="heroPeriodo">—</span></div>
+          <div class="tiles">
+            <div class="tile"><span>Total Geral</span><b id="heroTotal">—</b></div>
+            <div class="tile"><span>Registros no painel</span><b id="heroRegistros">—</b></div>
+            <div class="tile"><span>Lotes carregados</span><b id="heroLotes">—</b></div>
+            <div class="tile"><span>Último envio</span><b id="heroUltimo">—</b></div>
+          </div>
+        </div>
         <div class="kpis">
           <div class="kpi"><div class="label">Compras</div><div class="value num-display" id="kpiCompras">—</div><div class="kpi-flag">valor consolidado do período</div><div id="kpiComprasDelta"></div></div>
           <div class="kpi gold"><div class="label">Emenda após a atualização do sistema</div><div class="value num-display" id="kpiEmendaNova">—</div><div class="kpi-flag">valor segregado, a partir de set/2026</div></div>
@@ -718,9 +843,19 @@ tr:hover .pct-badge, tr:hover .tag{ transform:scale(1.06); }
         <div class="panel" style="margin-top:14px;">
           <h3>Lotes carregados</h3>
           <table class="batches">
-            <thead><tr><th>Origem</th><th>Tipo</th><th>Arquivo</th><th>Período</th><th>Registros</th><th>Adicionado</th><th></th></tr></thead>
+            <thead><tr><th>Origem</th><th>Tipo</th><th>Arquivo</th><th>Período</th><th>Registros</th><th>Adicionado</th><th>Enviado por</th><th></th></tr></thead>
             <tbody id="batchesBody"></tbody>
           </table>
+        </div>
+
+        <div class="panel admin-only" style="margin-top:14px;">
+          <h3>Backup, histórico e lixeira</h3>
+          <p style="font-size:12.5px;color:var(--ink-soft);margin-top:0;">O backup baixa <b>todos os lotes</b> (compras, emenda e consumo) num arquivo JSON. Guarde-o fora do Git e fora de pastas públicas: tem dados reais.</p>
+          <button class="btn secondary" id="btnBackupLotes">Baixar backup de todos os lotes</button>
+          <div class="audit-cols">
+            <div><h4>Histórico de ações</h4><table class="batches"><thead><tr><th>Quando</th><th>Ação</th><th>Arquivo</th><th>Quem</th></tr></thead><tbody id="logBody"></tbody></table></div>
+            <div><h4>Lixeira (lotes removidos)</h4><table class="batches"><thead><tr><th>Removido</th><th>Arquivo</th><th></th></tr></thead><tbody id="lixeiraBody"></tbody></table></div>
+          </div>
         </div>
 
         <div class="grid" style="grid-template-columns:1fr 1fr;margin-top:14px;">
@@ -957,7 +1092,7 @@ function showLogin(msg, mode){
 function resetMemory(){ ALL_RECORDS = []; ALL_ORDENS = []; ALL_CONSUMO = []; BATCHES = []; }
 async function loadPersisted(){
   const { data, error } = await sb.from('lotes')
-    .select('id,dataset,origin,tipo,filename,added_at,rows,min_day,max_day,periodo,payload')
+    .select('id,dataset,origin,tipo,filename,added_at,rows,min_day,max_day,periodo,payload,content_hash,enviado_por')
     .order('id', { ascending: true });
   if(error) throw error;
   resetMemory();
@@ -969,30 +1104,97 @@ async function loadPersisted(){
     BATCHES.push({
       id: row.id, dataset: row.dataset, origin: row.origin, tipo: row.tipo, filename: row.filename,
       addedAt: row.origin==='hist' ? null : row.added_at, rows: row.rows,
-      minDay: row.min_day, maxDay: row.max_day, periodo: row.periodo
+      minDay: row.min_day, maxDay: row.max_day, periodo: row.periodo,
+      contentHash: row.content_hash, enviadoPor: row.enviado_por
     });
   }
   lastLoadAt = Date.now();
   const rl = document.getElementById('refreshLabel');
   if(rl) rl.textContent = 'Atualizado às ' + new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
 }
+async function sha256Hex(str){
+  try{
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(h)).map(x=>x.toString(16).padStart(2,'0')).join('');
+  }catch(e){ return null; }
+}
+function sumField(recs, f){ let t=0; for(const r of recs){ const v=+r[f]; if(isFinite(v)) t+=v; } return t; }
+/* Resumo mostrado na prévia: o que vai ser gravado, o que já existe e o que pode ficar em dobro. */
+function previewInfo(meta, records){
+  const linhas = [], avisos = [];
+  const per = meta.periodo || ((meta.minDay!=null && isFinite(meta.minDay)) ? fmtPeriodo(meta.minDay, meta.maxDay) : '—');
+  linhas.push(['Arquivo', meta.filename]);
+  linhas.push(['Tipo', meta.dataset==='consumo' ? 'Consumo' : (meta.dataset==='ordens' ? 'Emenda (ordens)' : meta.tipo)]);
+  linhas.push(['Período', per]);
+  linhas.push([meta.dataset==='consumo' ? 'Produtos (grupos)' : 'Registros', fmtInt(records.length)]);
+  if(meta.dataset==='consumo'){
+    linhas.push(['Quantidade total consumida', fmtInt(Math.round(sumField(records,'qty')))]);
+  } else {
+    linhas.push(['Valor total (negociado)', fmtBRLfull(sumField(records,'v'))]);
+    if(meta.dataset==='itens'){
+      linhas.push(['Notas distintas', fmtInt(new Set(records.map(r=>r.n)).size)]);
+      linhas.push(['Fornecedores distintos', fmtInt(new Set(records.map(r=>r.forn)).size)]);
+    }
+  }
+  const mesmos = BATCHES.filter(b=>b.dataset===meta.dataset && b.tipo===meta.tipo && b.origin==='mensal').sort((a,b)=>b.id-a.id);
+  if(mesmos.length){
+    const ult = mesmos[0];
+    let det = fmtInt(ult.rows)+' registros';
+    if(meta.dataset==='itens') det += ' · '+fmtBRLfull(sumField(ALL_RECORDS.filter(r=>r.b===ult.id),'v'));
+    linhas.push(['Último lote do mesmo tipo', ult.filename+' ('+det+')']);
+  }
+  const sobrepoe = BATCHES.filter(b=>{
+    if(b.dataset!==meta.dataset || b.tipo!==meta.tipo) return false;
+    if(meta.dataset==='consumo') return !!meta.periodo && b.periodo===meta.periodo;
+    if(b.minDay==null || meta.minDay==null || !isFinite(meta.minDay)) return false;
+    return b.minDay<=meta.maxDay && b.maxDay>=meta.minDay && b.origin!=='hist';
+  });
+  if(sobrepoe.length) avisos.push('Já existe lote cobrindo o mesmo período: '+sobrepoe.map(b=>b.filename).join(', ')+'. Se este arquivo repete esses dados, os valores serão contados em dobro.');
+  if(BATCHES.some(b=>b.filename===meta.filename && b.dataset===meta.dataset)) avisos.push('Já existe um lote com este mesmo nome de arquivo.');
+  return { linhas, avisos };
+}
+function askPreview(info, blockedMsg){
+  return new Promise(resolve=>{
+    const bk = document.createElement('div'); bk.className = 'modal-back';
+    const esc = t=>String(t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    bk.innerHTML = '<div class="modal-card" role="dialog" aria-modal="true"><h3>Conferir antes de gravar</h3>'
+      + '<table class="prev">'+info.linhas.map(l=>'<tr><th>'+esc(l[0])+'</th><td>'+esc(l[1])+'</td></tr>').join('')+'</table>'
+      + (blockedMsg ? '<div class="prev-warn err">'+esc(blockedMsg)+'</div>' : '')
+      + info.avisos.map(a=>'<div class="prev-warn">⚠ '+esc(a)+'</div>').join('')
+      + '<div class="modal-actions"><button class="btn secondary" data-no>Cancelar</button>'
+      + (blockedMsg ? '' : '<button class="btn" data-ok>'+(info.avisos.length?'Gravar mesmo assim':'Confirmar e gravar')+'</button>')+'</div></div>';
+    document.body.appendChild(bk);
+    const done = v=>{ bk.classList.add('out'); setTimeout(()=>bk.remove(), 180); resolve(v); };
+    bk.querySelector('[data-no]').addEventListener('click', ()=>done(false));
+    const ok = bk.querySelector('[data-ok]'); if(ok){ ok.addEventListener('click', ()=>done(true)); ok.focus(); }
+    bk.addEventListener('click', e=>{ if(e.target===bk) done(false); });
+  });
+}
 async function persistNewBatch(batchMeta, records){
   if(!IS_ADMIN) throw new Error('Somente o administrador pode enviar lotes.');
-  const dup = BATCHES.some(b=>b.filename===batchMeta.filename && b.dataset===batchMeta.dataset);
+  const packed = packRecords(records);
+  const hash = await sha256Hex(JSON.stringify(packed));
+  const igual = hash && BATCHES.find(b=>b.contentHash===hash);
+  const ok = await askPreview(previewInfo(batchMeta, records),
+    igual ? 'Este conteúdo já foi enviado (lote idêntico: "'+igual.filename+'"). Não é possível gravar de novo.' : null);
+  if(!ok || igual){ const e = new Error('Envio cancelado — nada foi gravado.'); e.cancelado = true; throw e; }
   busyWriting = true;
   try{
     const { data, error } = await sb.from('lotes').insert({
       dataset: batchMeta.dataset, origin: batchMeta.origin, tipo: batchMeta.tipo, filename: batchMeta.filename,
       rows: batchMeta.rows, min_day: isFinite(batchMeta.minDay) ? batchMeta.minDay : null,
       max_day: isFinite(batchMeta.maxDay) ? batchMeta.maxDay : null, periodo: batchMeta.periodo || null,
-      payload: packRecords(records)
+      payload: packed, content_hash: hash
     }).select('id,added_at').single();
-    if(error) throw new Error(friendlyError(error).text);
+    if(error){
+      if(error.code==='23505') throw new Error('Este conteúdo já foi enviado antes (lote idêntico). Nada foi gravado.');
+      throw new Error(friendlyError(error).text);
+    }
     batchMeta.id = data.id;
     batchMeta.addedAt = data.added_at;
+    batchMeta.contentHash = hash;
     for(const r of records) r.b = data.id;
     BATCHES.push(batchMeta);
-    if(dup) setTimeout(()=>showToast('⚠ Já existia um lote com o nome "'+batchMeta.filename+'". Se foi envio repetido, remova um deles em Lotes carregados — senão os valores contam em dobro.', true), 3500);
   } finally { busyWriting = false; }
 }
 async function removeBatch(id){
@@ -1007,6 +1209,7 @@ async function removeBatch(id){
   ALL_RECORDS = ALL_RECORDS.filter(r=>r.b!==id);
   ALL_ORDENS = ALL_ORDENS.filter(r=>r.b!==id);
   ALL_CONSUMO = ALL_CONSUMO.filter(r=>r.b!==id);
+  showToast('Lote removido. Ele fica na lixeira (aba Dados) e pode ser restaurado.');
   BATCHES = BATCHES.filter(b=>b.id!==id);
   rebuildFilterOptions();
   renderBatchesTable();
@@ -1073,7 +1276,7 @@ function wireAuthUI(){
   $('newPassForm').addEventListener('submit', async ev=>{
     ev.preventDefault();
     const p = $('newPass').value;
-    if(p.length < 8){ $('loginMsg').textContent = 'Use ao menos 8 caracteres.'; return; }
+    if(p.length < 12){ $('loginMsg').textContent = 'Use ao menos 12 caracteres.'; return; }
     try{
       const { error } = await sb.auth.updateUser({ password: p });
       if(error) throw error;
@@ -1083,6 +1286,11 @@ function wireAuthUI(){
     }catch(e){ $('loginMsg').textContent = friendlyError(e).text; }
   });
   $('statusRetry').addEventListener('click', ()=>{ showOverlay('statusOverlay', false); bootRetry(); });
+  $('btnChangePass').addEventListener('click', ()=>{
+    showOverlay('loginOverlay', true);
+    $('loginForm').style.display = 'none'; $('recoverForm').style.display = 'none'; $('newPassForm').style.display = '';
+    $('loginMsg').textContent = 'Escolha uma senha longa e só sua (uma frase com 12 ou mais caracteres).';
+  });
   $('btnLogout').addEventListener('click', async ()=>{ try{ await sb.auth.signOut(); }catch(e){} location.reload(); });
   // dados mudam em outro navegador (upload/remoção do admin): recarrega ao voltar para a aba
   document.addEventListener('visibilitychange', ()=>{
@@ -1141,6 +1349,7 @@ async function startApp(){
   document.getElementById('userLabel').innerHTML = '<span style="overflow-wrap:anywhere"></span>' + (IS_ADMIN ? '<br><b>Administrador</b>' : (USER_EMAIL ? '<br>Somente leitura' : '<b>Acesso público</b>'));
   document.getElementById('userLabel').firstChild.textContent = USER_EMAIL;
   document.getElementById('btnLogout').style.display = USER_EMAIL ? '' : 'none';
+  document.getElementById('btnChangePass').style.display = USER_EMAIL ? '' : 'none';
   document.getElementById('btnAdminLogin').style.display = USER_EMAIL ? 'none' : '';
   document.getElementById('btnRefresh').style.display = '';
   appStarted = true;
@@ -2427,6 +2636,22 @@ function renderInsumos(records){
   renderAlertasPreco(records);
 }
 const VIEW_TITLES = { geral:'Visão Geral', analise:'Análise Mensal', fornecedores:'Fornecedores', insumos:'Insumos', tabela:'Tabela Detalhada', consumo:'Controle de Consumo', dados:'Dados & Upload' };
+
+/* faixa de destaque: espelha os números que já são calculados nos cartões */
+function syncHero(){
+  const g = id => { const e = document.getElementById(id); return e ? e.textContent : '—'; };
+  const set = (id,v)=>{ const e = document.getElementById(id); if(e && e.textContent!==v) e.textContent = v; };
+  set('heroTotal', g('kpiTotalGeralNovo'));
+  set('heroRegistros', fmtInt(ALL_RECORDS.length + ALL_ORDENS.length));
+  set('heroLotes', fmtInt(BATCHES.length));
+  const env = BATCHES.filter(b=>b.addedAt).map(b=>new Date(b.addedAt).getTime()).filter(isFinite);
+  set('heroUltimo', env.length ? new Date(Math.max.apply(null, env)).toLocaleDateString('pt-BR') : '—');
+  set('heroPeriodo', 'Período: '+g('periodoLabel'));
+  const h = new Date().getHours();
+  set('heroHello', (h<12?'Bom dia':h<18?'Boa tarde':'Boa noite') + (IS_ADMIN ? ', administrador' : ''));
+  set('heroData', new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}));
+}
+
 function renderCurrentView(){
   if(ALL_RECORDS.length===0 && ALL_ORDENS.length===0) return;
   try{
@@ -2441,6 +2666,7 @@ function renderCurrentView(){
   }catch(e){
     console.error('renderCurrentView error', e);
   }
+  try{ syncHero(); }catch(e){}
 }
 function updateSidebarFooter(){
   document.getElementById('totalRowsLabel').textContent = fmtInt(ALL_RECORDS.length+ALL_ORDENS.length)+' registros';
@@ -2681,7 +2907,7 @@ function renderBatchesTable(){
     const periodo = b.periodo ? b.periodo : ((b.minDay!=null && isFinite(b.minDay)) ? fmtPeriodo(b.minDay,b.maxDay) : '—');
     const added = b.addedAt ? new Date(b.addedAt).toLocaleDateString('pt-BR') : '—';
     const delBtn = !IS_ADMIN ? '' : `<button class="btn danger" data-del="${b.id}" style="padding:4px 10px;font-size:11px;">Remover</button>`;
-    return `<tr><td>${origem}</td><td>${tipo}</td><td>${b.filename}</td><td>${periodo}</td><td>${fmtInt(b.rows)}</td><td>${added}</td><td>${delBtn}</td></tr>`;
+    return `<tr><td>${origem}</td><td>${tipo}</td><td>${b.filename}</td><td>${periodo}</td><td>${fmtInt(b.rows)}</td><td>${added}</td><td style="font-size:12px;color:var(--ink-soft);">${b.enviadoPor||'—'}</td><td>${delBtn}</td></tr>`;
   }).join('');
   // Confirmação em 2 cliques, sem usar confirm() do navegador (que fica bloqueado dentro do preview do Claude).
   body.querySelectorAll('[data-del]').forEach(btn=>{
@@ -2707,7 +2933,57 @@ function renderBatchesTable(){
       removeBatch(parseInt(btn.dataset.del));
     });
   });
+  loadAuditPanel();
 }
+
+/* ============================================================
+   BACKUP, HISTÓRICO E LIXEIRA (admin)
+   ============================================================ */
+function escHtml(t){ return String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+const fmtQuando = iso => { try{ return new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}); }catch(e){ return '—'; } };
+async function loadAuditPanel(){
+  if(!IS_ADMIN) return;
+  const lb = document.getElementById('logBody'), xb = document.getElementById('lixeiraBody');
+  if(!lb || !xb) return;
+  try{
+    const [lg, lx] = await Promise.all([
+      sb.from('lotes_log').select('quando,acao,filename,por').order('id',{ascending:false}).limit(30),
+      sb.from('lotes_lixeira').select('lote_id,removido_em,dados').order('removido_em',{ascending:false}).limit(30)
+    ]);
+    if(lg.error) throw lg.error; if(lx.error) throw lx.error;
+    const nomes = {enviar:'Enviou',remover:'Removeu',restaurar:'Restaurou',editar:'Editou'};
+    lb.innerHTML = lg.data.map(r=>`<tr><td>${fmtQuando(r.quando)}</td><td>${nomes[r.acao]||escHtml(r.acao)}</td><td>${escHtml(r.filename)}</td><td style="font-size:12px;color:var(--ink-soft);">${escHtml(r.por)}</td></tr>`).join('')
+      || '<tr><td colspan="4" style="color:var(--ink-faint);text-align:center;padding:16px;">Sem registros ainda.</td></tr>';
+    xb.innerHTML = lx.data.map(r=>`<tr><td>${fmtQuando(r.removido_em)}</td><td>${escHtml(r.dados && r.dados.filename)}</td><td><button class="btn secondary" data-rest="${r.lote_id}" style="padding:4px 10px;font-size:11px;">Restaurar</button></td></tr>`).join('')
+      || '<tr><td colspan="3" style="color:var(--ink-faint);text-align:center;padding:16px;">Lixeira vazia.</td></tr>';
+    xb.querySelectorAll('[data-rest]').forEach(btn=>btn.addEventListener('click', async ()=>{
+      btn.disabled = true; btn.textContent = 'Restaurando…';
+      try{
+        const { error } = await sb.rpc('restaurar_lote', { p_id: parseInt(btn.dataset.rest) });
+        if(error) throw error;
+        await loadPersisted(); rebuildFilterOptions(); renderBatchesTable(); renderCurrentView();
+        showToast('Lote restaurado.');
+      }catch(e){ showToast('Erro ao restaurar: '+friendlyError(e).text, true); btn.disabled = false; btn.textContent = 'Restaurar'; }
+    }));
+  }catch(e){ console.error('auditoria', e); }
+}
+async function baixarBackupLotes(){
+  const btn = document.getElementById('btnBackupLotes');
+  btn.disabled = true; const old = btn.textContent; btn.textContent = 'Gerando backup…';
+  try{
+    const { data, error } = await sb.from('lotes').select('*').order('id',{ascending:true});
+    if(error) throw error;
+    const blob = new Blob([JSON.stringify({ gerado_em: new Date().toISOString(), lotes: data })], {type:'application/json'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'backup_lotes_'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+    showToast('Backup baixado ('+data.length+' lotes).');
+  }catch(e){ showToast('Erro no backup: '+friendlyError(e).text, true); }
+  finally{ btn.disabled = false; btn.textContent = old; }
+}
+
 function fmtPeriodo(minDay,maxDay){
   const d1=dateFromDayIndex(minDay), d2=dateFromDayIndex(maxDay);
   const f = d=>MONTH_ABBR[d.getMonth()]+'/'+d.getFullYear();
@@ -3099,7 +3375,7 @@ async function handleMensalFile(file){
     }
   }catch(err){
     console.error(err);
-    showToast('Erro: '+err.message, true);
+    if(err && err.cancelado){ showToast(err.message); return; } showToast('Erro: '+err.message, true);
   }
 }
 async function handleHistoricoFile(file){
@@ -3117,7 +3393,7 @@ async function handleHistoricoFile(file){
     await ingestItens(records, tipoLabel, file.name, 'consolidado');
   }catch(err){
     console.error(err);
-    showToast('Erro: '+err.message, true);
+    if(err && err.cancelado){ showToast(err.message); return; } showToast('Erro: '+err.message, true);
   }
 }
 
@@ -3139,7 +3415,7 @@ async function handleConsumoFile(file){
     await ingestConsumo(parsed.records, file.name, parsed.minPeriodo, parsed.maxPeriodo);
   }catch(err){
     console.error(err);
-    showToast('Erro: '+err.message, true);
+    if(err && err.cancelado){ showToast(err.message); return; } showToast('Erro: '+err.message, true);
   }
 }
 
@@ -3175,6 +3451,7 @@ function wireUI(){
   wireUploadZone('uploadZoneConsumo','fileConsumo', handleConsumoFile);
 
   document.getElementById('btnExportCsv').addEventListener('click', exportCsv);
+  document.getElementById('btnBackupLotes').addEventListener('click', baixarBackupLotes);
   document.getElementById('btnExportAlertasQtd').addEventListener('click', exportAlertasQtdExcel);
   document.getElementById('btnExportAlertasPreco').addEventListener('click', exportAlertasPrecoExcel);
   document.getElementById('btnExportXlsx').addEventListener('click', exportExcel);

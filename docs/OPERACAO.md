@@ -6,13 +6,16 @@ Resumo para quem opera o painel. O passo a passo com telas está no manual em PD
 
 1. Entre no painel (botão de admin) com seu e-mail e senha.
 2. Aba **Dados** → arraste o arquivo do mês (bruto Compras/Emenda, base consolidada ou consumo).
-3. Consumo mensal: envie direto o Excel (`.xls`/`.xlsx`) do relatório de saída de materiais; o `.txt` antigo ainda é aceito.
-4. Confira os totais na tela. Para desfazer: **Remover** → **Confirmar remoção?** (2 cliques).
+3. Consumo mensal: envie direto o `.txt` do jeito que o sistema exporta (colunas `DATASAIDA`, `QUANT`, `NM_PRODUTO`…) ou o Excel (`.xls`/`.xlsx`) do mesmo relatório. O `.txt` antigo (`DTMOVIMENTO`…) também continua aceito.
+4. Todo envio abre uma **prévia** (arquivo, período, registros, valor total, último lote do mesmo tipo e avisos de período repetido). Só grava ao clicar em **Confirmar**. Conteúdo idêntico a um lote já enviado é bloqueado.
+5. Para desfazer: **Remover** → **Confirmar remoção?** (2 cliques). O lote vai para a **Lixeira** (aba Dados) e pode ser restaurado.
+6. Na aba Dados (admin): **Baixar backup de todos os lotes** (JSON — guarde fora do Git), **Histórico de ações** (quem enviou/removeu/restaurou e quando) e **Lixeira**.
 
 ## Acessos
 
 - **Dar acesso de admin:** Supabase → Authentication → Users → *Add user* (marque *Auto Confirm*); a pessoa usa “Primeiro acesso / esqueci a senha”. Depois, no SQL Editor: `insert into public.admins values ('pessoa@exemplo.com');` (e-mail em minúsculas).
 - **Tirar acesso:** `delete from public.admins where email = '...';`
+- Cada pessoa deve ter conta própria (o histórico registra o e-mail de quem agiu). Use **Trocar senha** no painel (mínimo 12 caracteres).
 - Recomendado: Authentication → Sign In → desligar “Allow new users to sign up”.
 
 ## Se o painel não abrir ou ficar sem dados
