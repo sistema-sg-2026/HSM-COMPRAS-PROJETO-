@@ -458,6 +458,103 @@ tr:hover .pct-badge, tr:hover .tag{ transform:scale(1.06); }
 @supports (padding:max(0px)){
   .sidebar{ padding-left:max(12px, env(safe-area-inset-left)); padding-right:max(12px, env(safe-area-inset-right)); }
 }
+/* ============================================================
+   LAYOUT 2.0 — barra lateral flutuante, topo em cartão, faixa de destaque,
+   cartões arredondados e animações (mesmas cores do painel)
+   ============================================================ */
+:root{ --r-lg:20px; --r-md:14px; --spring:cubic-bezier(.34,1.56,.64,1); }
+.app{ padding:12px; gap:12px; align-items:flex-start; }
+.sidebar{
+  top:12px; height:calc(100vh - 24px); border-radius:22px; padding:20px 14px;
+  background:linear-gradient(180deg,#7C201A 0%,#6E1B16 45%,#531310 100%);
+  box-shadow:0 14px 34px rgba(80,18,14,.28), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.brand{ padding-bottom:16px; margin-bottom:14px; border-bottom:1px solid rgba(255,255,255,.14); }
+.nav{ gap:4px; }
+.nav button{
+  padding:11px 13px; border-radius:14px; transition:background .18s ease, color .18s ease, transform .22s var(--spring), box-shadow .18s ease;
+}
+.nav button:hover{ transform:translateX(4px); background:rgba(255,255,255,.10); }
+.nav button:active{ transform:translateX(2px) scale(.96); }
+.nav button.active{
+  background:#fff; color:var(--teal-dark); transform:translateX(4px);
+  box-shadow:0 6px 16px rgba(0,0,0,.22), 0 0 0 2px rgba(224,160,110,.75);
+  animation:navPop .55s var(--spring);
+}
+.nav button.active::before{ display:none; }
+.nav button.active svg{ animation:iconHop .6s var(--spring); color:var(--teal); }
+.nav button svg{ transition:transform .22s var(--spring); }
+.nav button:hover svg{ transform:scale(1.18) rotate(-6deg); }
+@keyframes navPop{ 0%{ transform:translateX(-6px) scale(.9); } 45%{ transform:translateX(9px) scale(1.06); } 75%{ transform:translateX(2px) scale(.99); } 100%{ transform:translateX(4px) scale(1); } }
+@keyframes iconHop{ 0%{ transform:translateY(0); } 30%{ transform:translateY(-6px) rotate(-10deg); } 60%{ transform:translateY(1px) rotate(4deg); } 100%{ transform:none; } }
+.sidebar-foot{ border:0; background:rgba(255,255,255,.08); border-radius:16px; padding:12px 12px 14px; }
+.sidebar-foot .btn.secondary{ background:rgba(255,255,255,.10); color:#fff; border-color:rgba(255,255,255,.22); border-radius:10px; }
+.sidebar-foot .btn.secondary:hover{ background:rgba(255,255,255,.2); }
+.main{ gap:14px; }
+.topbar{
+  top:12px; border:1px solid var(--line); border-radius:var(--r-lg); padding:12px 20px;
+  box-shadow:0 4px 18px rgba(36,22,21,.07); animation:fadeUp .5s var(--ease) both;
+}
+.content{ padding:4px 2px 60px; }
+.kpi, .panel{ border-radius:var(--r-lg); }
+.kpi{ position:relative; overflow:hidden; border-left-width:1px; padding:16px 18px 16px 22px; transition:transform .25s var(--spring), box-shadow .2s ease; }
+.kpi::after{ content:''; position:absolute; left:0; top:12px; bottom:12px; width:5px; border-radius:0 6px 6px 0; background:var(--teal); }
+.kpi.gold::after{ background:var(--gold); }
+.kpi:hover{ transform:translateY(-5px); box-shadow:0 14px 28px rgba(80,18,14,.14); }
+.panel{ transition:transform .25s var(--spring), box-shadow .2s ease; }
+.panel:hover{ transform:translateY(-2px); }
+.table-scroll, .upload-zone, .section-note, .search-summary, .dq-note{ border-radius:var(--r-md); }
+.filter-btn, .btn, .date-range input[type=date], .quick-chips button{ border-radius:12px; }
+.btn{ transition:transform .2s var(--spring), box-shadow .2s ease, background .15s ease, border-color .15s ease; }
+.btn:hover{ transform:translateY(-2px); box-shadow:0 8px 16px rgba(80,18,14,.18); }
+.btn:active{ transform:scale(.95); box-shadow:none; }
+.type-toggle button{ transition:transform .2s var(--spring), background .15s ease; border-radius:12px; }
+.type-toggle button:active{ transform:scale(.93); }
+.type-toggle button.sel{ animation:navPop .45s var(--spring); }
+.quick-chips button{ transition:transform .2s var(--spring), background .15s ease; }
+.quick-chips button:active{ transform:scale(.92); }
+table.detail tbody tr, table.batches tbody tr, table.alerts tbody tr{ transition:background .15s ease; }
+.upload-zone{ transition:transform .25s var(--spring), border-color .15s, background .15s; }
+.upload-zone:hover{ transform:translateY(-3px); }
+.pct-badge, .tag{ transition:transform .2s var(--spring); }
+.pct-badge:hover, .tag:hover{ transform:scale(1.08); }
+.toast{ border-radius:14px; transition:opacity .25s, transform .35s var(--spring); transform:translateY(16px) scale(.96); }
+.toast.show{ transform:none; }
+
+/* faixa de destaque da Visão Geral */
+.hero{
+  position:relative; overflow:hidden; border-radius:24px; padding:22px 26px 24px; margin-bottom:16px; color:#fff;
+  background:linear-gradient(120deg,#6E1B16 0%,#A32B24 62%,#B5551E 100%);
+  box-shadow:0 14px 32px rgba(110,27,22,.28); animation:popIn .55s var(--ease) both;
+}
+.hero::before, .hero::after{ content:''; position:absolute; border-radius:50%; background:rgba(255,255,255,.07); }
+.hero::before{ width:260px; height:260px; right:-70px; top:-110px; }
+.hero::after{ width:170px; height:170px; right:150px; bottom:-110px; background:rgba(255,255,255,.05); }
+.hero .hello{ font-size:13px; opacity:.85; margin:0 0 2px; }
+.hero h2{ font-size:28px; margin:0; font-weight:600; color:#fff; }
+.hero .chips{ display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 16px; position:relative; z-index:1; }
+.hero .chip{ background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); border-radius:999px; padding:3px 12px; font-size:12px; font-weight:600; }
+.hero .tiles{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; position:relative; z-index:1; }
+.hero .tile{
+  background:rgba(255,255,255,.11); border:1px solid rgba(255,255,255,.22); border-radius:16px; padding:12px 16px;
+  backdrop-filter:blur(2px); transition:transform .25s var(--spring), background .2s;
+  animation:fadeUp .6s var(--ease) both;
+}
+.hero .tile:nth-child(2){ animation-delay:.06s; } .hero .tile:nth-child(3){ animation-delay:.12s; } .hero .tile:nth-child(4){ animation-delay:.18s; }
+.hero .tile:hover{ transform:translateY(-4px) scale(1.02); background:rgba(255,255,255,.18); }
+.hero .tile span{ display:block; font-size:12px; opacity:.88; margin-bottom:4px; }
+.hero .tile b{ font-family:'Newsreader',Georgia,serif; font-size:26px; font-weight:600; line-height:1.1; }
+
+@media (max-width:860px){
+  .app{ padding:0; gap:0; align-items:stretch; }
+  .sidebar{ top:0; height:auto; border-radius:0 0 18px 18px; }
+  .brand{ padding-bottom:0; margin-bottom:0; border:0; }
+  .nav button:hover, .nav button.active{ transform:none; }
+  .topbar{ top:0; border-radius:0 0 18px 18px; }
+  .main{ gap:8px; }
+  .hero{ border-radius:18px; padding:16px; } .hero h2{ font-size:22px; }
+}
+@media (prefers-reduced-motion:reduce){ *, *::before, *::after{ animation:none !important; transition:none !important; } }
 </style>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://ioephnjmzwlypnvbtlpl.supabase.co; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%236E1B16%27/%3E%3Cpath d=%27M16 5c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 2 3 0z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
@@ -549,6 +646,36 @@ tr:hover .pct-badge, tr:hover .tag{ transform:scale(1.06); }
     <div class="content">
 
       <div class="view active" id="view-geral">
+        <div class="hero" id="hero">
+          <p class="hello" id="heroHello">Olá</p>
+          <h2>Painel de Compras — Hospital São Marcos</h2>
+          <div class="chips"><span class="chip" id="heroData">—</span><span class="chip" id="heroPeriodo">—</span></div>
+          <div class="tiles">
+            <div class="tile"><span>Total Geral</span><b id="heroTotal">—</b></div>
+            <div class="tile"><span>Registros no painel</span><b id="heroRegistros">—</b></div>
+            <div class="tile"><span>Lotes carregados</span><b id="heroLotes">—</b></div>
+            <div class="tile"><span>Último envio</span><b id="heroUltimo">—</b></div>
+          </div>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="label">Compras</div><div class="value num-display" id="kpiCompras">—</div><div class="kpi-flag">valor consolidado do período</div><div id="kpiComprasDelta"></div></div>
+          <div class="kpi gold"><div class="label">Emenda após a atualização do sistema</div><div class="value num-display" id="kpiEmendaNova">—</div><div class="kpi-flag">valor segregado, a partir de set/2026</div></div>
+          <div class="kpi"><div class="label">Desconto aplicado em nota</div><div class="value num-display" id="kpiEconomia">—</div><div class="kpi-flag" id="kpiEconomiaPct"></div></div>
+          <div class="kpi" style="border-left-color:var(--ink);"><div class="label">Total Geral <span class="muted">(Compras + Emenda pós-atualização)</span></div><div class="value num-display" id="kpiTotalGeralNovo">—</div></div>
+        </div>
+        <div class="kpis" style="margin-top:-4px;">
+          <div class="kpi"><div class="label">Notas / lançamentos</div><div class="value num-display" id="kpiLancamentos">—</div></div>
+          <div class="kpi"><div class="label">Ticket médio por nota</div><div class="value num-display" id="kpiTicketMedio">—</div></div>
+          <div class="kpi" style="opacity:.85;"><div class="label">Emenda antes da atualização do sistema</div><div class="value num-display" id="kpiEmenda">—</div><div class="kpi-flag">apenas para consulta — valor congelado, fora de qualquer soma</div><div id="kpiEmendaDelta"></div></div>
+        </div>
+        <div class="grid">
+          <div class="panel"><h3>Gasto por categoria</h3><div class="chart-wrap"><canvas id="chartCategoriaDonut"></canvas></div></div>
+          <div class="panel"><h3>Compras × Emenda <span class="muted">(pós-atualização — comparativo de escala)</span></h3><div class="chart-wrap"><canvas id="chartOrigemPie"></canvas></div></div>
+          <div class="panel span2"><h3>Top 10 insumos <span class="muted">(por valor gasto)</span></h3><div class="chart-wrap"><canvas id="chartTopInsumosGeral"></canvas></div>
+            <div class="dq-note" id="dqNote" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
         <div class="kpis">
           <div class="kpi"><div class="label">Compras</div><div class="value num-display" id="kpiCompras">—</div><div class="kpi-flag">valor consolidado do período</div><div id="kpiComprasDelta"></div></div>
           <div class="kpi gold"><div class="label">Emenda após a atualização do sistema</div><div class="value num-display" id="kpiEmendaNova">—</div><div class="kpi-flag">valor segregado, a partir de set/2026</div></div>
@@ -2427,6 +2554,21 @@ function renderInsumos(records){
   renderAlertasPreco(records);
 }
 const VIEW_TITLES = { geral:'Visão Geral', analise:'Análise Mensal', fornecedores:'Fornecedores', insumos:'Insumos', tabela:'Tabela Detalhada', consumo:'Controle de Consumo', dados:'Dados & Upload' };
+/* faixa de destaque: espelha os números que já são calculados nos cartões */
+function syncHero(){
+  const g = id => { const e = document.getElementById(id); return e ? e.textContent : '—'; };
+  const set = (id,v)=>{ const e = document.getElementById(id); if(e && e.textContent!==v) e.textContent = v; };
+  set('heroTotal', g('kpiTotalGeralNovo'));
+  set('heroRegistros', fmtInt(ALL_RECORDS.length + ALL_ORDENS.length));
+  set('heroLotes', fmtInt(BATCHES.length));
+  const env = BATCHES.filter(b=>b.addedAt).map(b=>new Date(b.addedAt).getTime()).filter(isFinite);
+  set('heroUltimo', env.length ? new Date(Math.max.apply(null, env)).toLocaleDateString('pt-BR') : '—');
+  set('heroPeriodo', 'Período: '+g('periodoLabel'));
+  const h = new Date().getHours();
+  set('heroHello', (h<12?'Bom dia':h<18?'Boa tarde':'Boa noite') + (IS_ADMIN ? ', administrador' : ''));
+  set('heroData', new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'2-digit',month:'long',year:'numeric'}));
+}
+
 function renderCurrentView(){
   if(ALL_RECORDS.length===0 && ALL_ORDENS.length===0) return;
   try{
@@ -2441,6 +2583,7 @@ function renderCurrentView(){
   }catch(e){
     console.error('renderCurrentView error', e);
   }
+  try{ syncHero(); }catch(e){}
 }
 function updateSidebarFooter(){
   document.getElementById('totalRowsLabel').textContent = fmtInt(ALL_RECORDS.length+ALL_ORDENS.length)+' registros';
