@@ -571,6 +571,29 @@ table.prev td{ padding:6px 0; font-weight:600; word-break:break-word; }
   .hero{ border-radius:18px; padding:16px; } .hero h2{ font-size:22px; }
 }
 @media (prefers-reduced-motion:reduce){ *, *::before, *::after{ animation:none !important; transition:none !important; } }
+
+/* marca da barra lateral toda em branco */
+.brand-logo{ filter:brightness(0) invert(1); }
+.brand .kicker, .brand h1, .brand-sub{ color:#fff; }
+.brand .kicker{ opacity:.9; } .brand-sub{ opacity:.95; }
+
+/* fontes da faixa de destaque: Inter, mais legível e com mais contraste */
+.hero .hello{ font-family:'Inter',system-ui,sans-serif; font-size:15px; font-weight:500; opacity:.92; letter-spacing:.01em; margin-bottom:4px; }
+.hero h2{ font-family:'Inter',system-ui,sans-serif; font-size:32px; font-weight:700; letter-spacing:-.02em; line-height:1.15; text-shadow:0 1px 2px rgba(0,0,0,.18); }
+.hero .chip{ font-family:'Inter',system-ui,sans-serif; font-size:13px; font-weight:600; padding:5px 14px; letter-spacing:.01em; }
+.hero .tile span{ font-family:'Inter',system-ui,sans-serif; font-size:13px; font-weight:600; opacity:.92; letter-spacing:.01em; }
+.hero .tile b{ font-family:'Inter',system-ui,sans-serif; font-size:clamp(20px,2vw,26px); white-space:nowrap; font-weight:700; letter-spacing:-.02em; font-variant-numeric:tabular-nums; }
+@media (max-width:860px){ .hero h2{ font-size:24px; } .hero .tile b{ font-size:23px; } }
+
+/* faixa de destaque: fundo vermelho liso, quadrados brancos e marca d'água discreta */
+.hero{ background:var(--teal); box-shadow:0 10px 24px rgba(110,27,22,.22); }
+.hero::before, .hero::after{ display:none; }
+.hero .hero-mark{ position:absolute; right:26px; top:50%; transform:translateY(-50%); height:150%; max-height:230px; width:auto; opacity:.09; filter:brightness(0) invert(1); pointer-events:none; user-select:none; }
+.hero .tile{ background:#fff; border:1px solid rgba(255,255,255,.9); backdrop-filter:none; box-shadow:0 6px 16px rgba(0,0,0,.14); color:var(--ink); }
+.hero .tile:hover{ background:#fff; transform:translateY(-4px) scale(1.02); box-shadow:0 12px 24px rgba(0,0,0,.2); }
+.hero .tile span{ color:var(--ink-soft); opacity:1; }
+.hero .tile b{ color:var(--teal-dark); }
+@media (max-width:860px){ .hero .hero-mark{ height:120%; right:-10px; } }
 </style>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://ioephnjmzwlypnvbtlpl.supabase.co; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%236E1B16%27/%3E%3Cpath d=%27M16 5c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 2 3 0z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
@@ -664,6 +687,7 @@ table.prev td{ padding:6px 0; font-weight:600; word-break:break-word; }
 
       <div class="view active" id="view-geral">
         <div class="hero" id="hero">
+          <img class="hero-mark" id="heroMark" alt="" aria-hidden="true">
           <p class="hello" id="heroHello">Olá</p>
           <h2>Painel de Compras — Hospital São Marcos</h2>
           <div class="chips"><span class="chip" id="heroData">—</span><span class="chip" id="heroPeriodo">—</span></div>
@@ -2639,6 +2663,8 @@ const VIEW_TITLES = { geral:'Visão Geral', analise:'Análise Mensal', fornecedo
 
 /* faixa de destaque: espelha os números que já são calculados nos cartões */
 function syncHero(){
+  const hm = document.getElementById('heroMark'), bl = document.querySelector('.brand-logo');
+  if(hm && bl && !hm.getAttribute('src')) hm.setAttribute('src', bl.getAttribute('src'));
   const g = id => { const e = document.getElementById(id); return e ? e.textContent : '—'; };
   const set = (id,v)=>{ const e = document.getElementById(id); if(e && e.textContent!==v) e.textContent = v; };
   set('heroTotal', g('kpiTotalGeralNovo'));
