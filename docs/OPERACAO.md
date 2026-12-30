@@ -31,3 +31,7 @@ Exporte os lotes (backup) e combine a mudança com o responsável. Nunca rode SQ
 ## Assistente virtual
 
 Botão redondo no canto inferior direito do painel. Responde perguntas em português simples (preço, comparação entre fornecedores, gasto, evolução mensal, consumo, top insumos/fornecedores, gasto por categoria) usando só os dados já carregados no navegador — nada é enviado para fora e não há chave de IA. Ele não inventa: se não achar o item, diz que não achou.
+
+## Quem pode ver o painel
+
+O painel exige login. Para dar acesso só de leitura a alguém: (1) adicione o e-mail na tabela `leitores` (SQL: `insert into public.leitores values ('email@dominio.com');`); (2) a pessoa abre o painel e usa **Primeiro acesso / esqueci a senha** para criar a senha. Quem não está em `leitores` nem em `admins` entra mas não vê dados.
