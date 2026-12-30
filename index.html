@@ -794,7 +794,7 @@ table.detail td, table.alerts td, table.batches td{ padding:8px 9px; }
       <label>Senha<span class="pw-wrap"><input type="password" id="loginPass" autocomplete="current-password" required><button type="button" class="pw-eye" id="loginEye" aria-label="Mostrar ou ocultar a senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
       <button class="btn login-go" type="submit">Entrar <span aria-hidden="true">›</span></button>
       <a href="#" id="linkForgot">Primeiro acesso / esqueci a senha</a>
-      <a href="#" id="linkCancel">Continuar sem entrar</a>
+      <a href="#" id="linkCancel" style="display:none">Cancelar</a>
     </form>
     <form id="recoverForm" style="display:none;">
       <label>E-mail liberado<input type="email" id="recoverEmail" required></label>
@@ -1477,7 +1477,7 @@ function wireAuthUI(){
     }
   });
   $('linkForgot').addEventListener('click', e=>{ e.preventDefault(); showLogin('', 'recover'); });
-  $('linkCancel').addEventListener('click', e=>{ e.preventDefault(); showOverlay('loginOverlay', false); });
+  $('linkCancel').addEventListener('click', e=>{ e.preventDefault(); if(USER_EMAIL) showOverlay('loginOverlay', false); });
   $('loginEye').addEventListener('click', ()=>{ const i = $('loginPass'); i.type = i.type==='password' ? 'text' : 'password'; });
   $('btnAdminLogin').addEventListener('click', ()=>showLogin('', 'login'));
   $('linkBack').addEventListener('click', e=>{ e.preventDefault(); showLogin('', 'login'); });
@@ -1546,6 +1546,7 @@ async function startApp(){
     const user = ss && ss.session && ss.session.user;
     USER_EMAIL = user ? (user.email || '').toLowerCase() : '';
     IS_ADMIN = false;
+    if(!user){ resetMemory(); showOverlay('statusOverlay', false); showLogin(''); return; }
     if(user){
       const adm = await sb.from('admins').select('email').maybeSingle();
       if(adm.error) throw adm.error;
