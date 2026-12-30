@@ -27,3 +27,7 @@ Resumo para quem opera o painel. O passo a passo com telas está no manual em PD
 ## Antes de qualquer mudança no banco
 
 Exporte os lotes (backup) e combine a mudança com o responsável. Nunca rode SQL neste projeto que mexa em `painel_sg_*` ou `sg_*`: são do painel de Serviços Gerais.
+
+## Assistente virtual
+
+Botão redondo no canto inferior direito do painel. Responde perguntas em português simples (preço, comparação entre fornecedores, gasto, evolução mensal, consumo, top insumos/fornecedores, gasto por categoria) usando só os dados já carregados no navegador — nada é enviado para fora e não há chave de IA. Ele não inventa: se não achar o item, diz que não achou.

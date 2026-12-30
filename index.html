@@ -733,6 +733,49 @@ table.detail td, table.alerts td, table.batches td{ padding:8px 9px; }
   .brand .brand-logo, .brand .kicker, .brand h1, .brand .brand-sub{ display:none; }
   .brand{ padding-bottom:14px; }
 }
+
+/* ---- assistente virtual ---- */
+.as-fab{ all:unset; cursor:pointer; position:fixed; right:20px; bottom:52px; z-index:90; width:56px; height:56px; border-radius:50%;
+  background:linear-gradient(135deg,#B5302A,#7C201A); color:#fff; display:flex; align-items:center; justify-content:center;
+  box-shadow:0 10px 24px rgba(110,27,22,.42); transition:transform .25s var(--spring), box-shadow .2s; animation:asPulse 2.6s ease-out 1.2s 3; }
+.as-fab:hover{ transform:translateY(-3px) scale(1.07); box-shadow:0 14px 30px rgba(110,27,22,.5); }
+.as-fab:active{ transform:scale(.92); }
+.as-fab svg{ width:26px; height:26px; transition:transform .3s var(--spring); }
+.as-fab.on svg{ transform:rotate(90deg) scale(.9); }
+.as-fab .as-dot{ position:absolute; top:6px; right:6px; width:11px; height:11px; border-radius:50%; background:#3DBE6B; border:2px solid #fff; }
+@keyframes asPulse{ 0%{ box-shadow:0 0 0 0 rgba(163,43,36,.55), 0 10px 24px rgba(110,27,22,.42); } 100%{ box-shadow:0 0 0 22px rgba(163,43,36,0), 0 10px 24px rgba(110,27,22,.42); } }
+.as-box{ position:fixed; right:20px; bottom:120px; z-index:91; width:400px; max-width:calc(100vw - 24px); height:min(580px, calc(100vh - 150px));
+  background:#fff; border-radius:22px; box-shadow:0 24px 60px rgba(60,12,9,.32); display:flex; flex-direction:column; overflow:hidden;
+  opacity:0; transform:translateY(18px) scale(.96); transform-origin:bottom right; pointer-events:none; transition:opacity .22s ease, transform .35s var(--spring); }
+.as-box.open{ opacity:1; transform:none; pointer-events:auto; }
+.as-head{ display:flex; justify-content:space-between; align-items:center; padding:14px 16px; background:linear-gradient(120deg,#6E1B16,#A32B24); color:#fff; }
+.as-head b{ display:block; font-size:15px; } .as-head span{ font-size:11.5px; opacity:.9; display:flex; align-items:center; gap:6px; }
+.as-on{ width:8px; height:8px; border-radius:50%; background:#5BE08A; display:inline-block; }
+.as-x{ all:unset; cursor:pointer; font-size:26px; line-height:1; padding:0 6px; opacity:.85; transition:transform .2s var(--spring); } .as-x:hover{ transform:rotate(90deg); opacity:1; }
+.as-msgs{ flex:1; overflow:auto; padding:14px; background:#FBF5F4; display:flex; flex-direction:column; gap:10px; }
+.as-m{ max-width:94%; padding:10px 13px; border-radius:16px; font-size:13px; line-height:1.5; animation:fadeUp .3s var(--ease) both; word-wrap:break-word; }
+.as-m.me{ align-self:flex-end; background:var(--teal); color:#fff; border-bottom-right-radius:5px; }
+.as-m.bot{ align-self:flex-start; background:#fff; border:1px solid var(--line-soft); border-bottom-left-radius:5px; box-shadow:0 2px 6px rgba(36,22,21,.05); }
+.as-typing{ display:flex; gap:4px; padding:14px 16px; } .as-typing span{ width:7px; height:7px; border-radius:50%; background:#C9A9A5; animation:asBlink 1s infinite; }
+.as-typing span:nth-child(2){ animation-delay:.15s; } .as-typing span:nth-child(3){ animation-delay:.3s; }
+@keyframes asBlink{ 0%,80%,100%{ opacity:.25; transform:translateY(0); } 40%{ opacity:1; transform:translateY(-3px); } }
+.as-big{ font-size:21px; font-weight:700; color:var(--teal-dark); margin:6px 0 4px; letter-spacing:-.02em; } .as-big small{ font-size:12px; font-weight:500; color:var(--ink-soft); letter-spacing:0; }
+.as-sub{ font-size:11.5px; font-weight:700; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.05em; margin:8px 0 6px; }
+.as-ul{ margin:6px 0 0; padding-left:18px; } .as-ul li{ margin-bottom:4px; }
+.as-tag{ display:inline-block; font-size:10.5px; font-weight:700; padding:1px 8px; border-radius:9px; background:var(--teal-pale); color:var(--teal-dark); }
+.as-note{ margin-top:8px; font-size:11.5px; color:var(--ink-soft); background:var(--line-soft); border-radius:10px; padding:7px 10px; }
+.as-tbl{ width:100%; border-collapse:collapse; font-size:12px; margin-top:4px; } .as-tbl th{ text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-soft); padding:5px 6px; border-bottom:1px solid var(--line); }
+.as-tbl td{ padding:6px; border-bottom:1px solid var(--line-soft); vertical-align:top; } .as-tbl tr:last-child td{ border-bottom:0; }
+.as-chips{ display:flex; gap:6px; overflow-x:auto; padding:8px 12px 2px; background:#FBF5F4; }
+.as-chips button{ all:unset; cursor:pointer; flex:0 0 auto; font-size:12px; font-weight:600; color:var(--teal-dark); background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px; transition:transform .2s var(--spring), background .15s; }
+.as-chips button:hover{ background:var(--teal-pale); transform:translateY(-2px); } .as-chips button:active{ transform:scale(.94); }
+.as-form{ display:flex; gap:8px; padding:10px 12px 12px; background:#FBF5F4; }
+.as-form input{ flex:1; border:1px solid var(--line); border-radius:999px; padding:10px 16px; font-size:14px; font-family:inherit; outline:none; transition:border-color .15s, box-shadow .2s; }
+.as-form input:focus{ border-color:var(--teal); box-shadow:var(--ring); }
+.as-send{ all:unset; cursor:pointer; width:42px; height:42px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:15px; transition:transform .2s var(--spring), background .15s; }
+.as-send:hover{ background:var(--teal-dark); transform:scale(1.1); } .as-send:active{ transform:scale(.9); }
+@media (max-width:520px){ .as-box{ right:8px; left:8px; width:auto; bottom:116px; } .as-fab{ right:14px; } }
+@media print{ .as-fab, .as-box{ display:none !important; } }
 </style>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://ioephnjmzwlypnvbtlpl.supabase.co; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%236E1B16%27/%3E%3Cpath d=%27M16 5c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 2 3 0z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
@@ -3708,6 +3751,296 @@ init();
   });
   function arm(){ mo.observe(document.body, { childList:true, characterData:true, subtree:true }); }
   if(document.body) arm(); else document.addEventListener('DOMContentLoaded', arm);
+})();
+
+/* ============================================================
+   ASSISTENTE DE COMPRAS — pergunta em português simples, resposta com os números do painel.
+   Roda inteiro no navegador, só com os dados já carregados (nada é enviado para fora).
+   ============================================================ */
+(function(){
+  const STOP = new Set(('de do da dos das o a os as e em no na nos nas um uma uns umas ao aos pra para por com sem me mim eu voce vc ta ja '+
+    'preco precos valor valores quanto quantos quantas custa custou qual quais foi fala diz dizer mostra mostrar mostre ver ve '+
+    'comparar compara comparacao comparativo comparando versus vs entre mais menos barato barata caro cara melhor pior '+
+    'gasto gastos gastei gastamos gastou total compra compras comprei compramos comprado comprada fornecedor fornecedores '+
+    'segmento segmentos categoria categorias medicamento medicamentos remedio remedios insumo insumos produto produtos item itens '+
+    'ultimo ultima ano mes meses historico evolucao mensal consumo consumido consumimos consumiu top maiores maior ranking principais '+
+    'esse essa isso tipo que quem vende vendem tem teve como esta estao ser sao hoje agora uso usa usado pelo pela pelos pelas '+
+    'quero queria gostaria saber sobre acerca ate ate desde durante lista listar traz traga dar da me da ola oi').split(' '));
+  const MESES = {janeiro:1,fevereiro:2,marco:3,abril:4,maio:5,junho:6,julho:7,agosto:8,setembro:9,outubro:10,novembro:11,dezembro:12,
+                 jan:1,fev:2,mar:3,abr:4,mai:5,jun:6,jul:7,ago:8,set:9,out:10,nov:11,dez:12};
+  const norm = s => String(s==null?'':s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+  const esc = t => String(t==null?'':t).replace(/[&<>"]/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const brl = v => fmtBRLfull(v);
+  const mkOf = r => { const d = dateFromDayIndex(r.day); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
+  const mkLabel = mk => { const [y,m] = mk.split('-'); return MONTH_NAME[+m-1].slice(0,3)+'/'+y; };
+  const sing = w => (w.length>4 && w.endsWith('s')) ? w.slice(0,-1) : w;
+
+  /* ---- índice (refeito só quando os dados mudam) ---- */
+  let IDX = null, IDX_KEY = '';
+  function index(){
+    const key = ALL_RECORDS.length+'|'+ALL_CONSUMO.length+'|'+BATCHES.length;
+    if(IDX && key===IDX_KEY) return IDX;
+    const gens = new Map(), forns = new Map(), cats = new Map();
+    for(const r of ALL_RECORDS){
+      const gk = norm(r.gen);
+      let g = gens.get(gk);
+      if(!g){ g = { gen:r.gen, cat:r.cat, recs:[], prods:new Set(), v:0 }; gens.set(gk,g); }
+      g.recs.push(r); g.v += (r.v||0);
+      if(g.prods.size<6 && r.prod) g.prods.add(norm(r.prod));
+      const fk = norm(r.forn);
+      let f = forns.get(fk);
+      if(!f){ f = { name:r.forn, recs:[], v:0 }; forns.set(fk,f); }
+      f.recs.push(r); f.v += (r.v||0);
+      cats.set(r.cat, (cats.get(r.cat)||0) + (r.v||0));
+    }
+    gens.forEach((g,k)=>{ g.search = k+' '+Array.from(g.prods).join(' '); g.key = k; });
+    IDX = { gens, forns, cats }; IDX_KEY = key;
+    return IDX;
+  }
+
+  /* ---- entendimento da pergunta ---- */
+  function parse(q){
+    const n = norm(q), toks = n.split(' ').filter(Boolean);
+    let year = null, month = null;
+    for(const t of toks){ if(/^20\d\d$/.test(t)) year = +t; if(MESES[t]) month = MESES[t]; }
+    const words = toks.filter(t=>!STOP.has(t) && !/^20\d\d$/.test(t) && !MESES[t] && t.length>1).map(sing);
+    const has = (...ks) => ks.some(k=>n.includes(k));
+    return { n, toks, words, year, month, has };
+  }
+  function inPeriod(r, p){
+    if(!p.year && !p.month) return true;
+    const d = dateFromDayIndex(r.day);
+    if(p.year && d.getFullYear()!==p.year) return false;
+    if(p.month && d.getMonth()+1!==p.month) return false;
+    return true;
+  }
+  const perLabel = p => (p.month?MONTH_NAME[p.month-1]+(p.year?'/'+p.year:''):(p.year?String(p.year):'todo o período'));
+
+  function findGens(words, ix){
+    if(!words.length) return [];
+    const out = [];
+    ix.gens.forEach(g=>{
+      let hit = 0;
+      for(const w of words) if(g.search.includes(w)) hit++;
+      if(hit===words.length) out.push({g, hit, full:true});
+      else if(words.length>1 && hit>=Math.ceil(words.length*0.6)) out.push({g, hit, full:false});
+    });
+    out.sort((a,b)=> (b.full-a.full) || (b.hit-a.hit) || (b.g.v-a.g.v));
+    return out.slice(0,6).map(x=>x.g);
+  }
+  function findForns(words, ix){
+    if(!words.length) return [];
+    const out = [];
+    ix.forns.forEach(f=>{
+      const nm = norm(f.name); let hit = 0;
+      for(const w of words) if(nm.includes(w)) hit++;
+      if(hit===words.length) out.push(f);
+    });
+    out.sort((a,b)=>b.v-a.v);
+    return out.slice(0,5);
+  }
+  function findCat(n, ix){
+    let best = null;
+    ix.cats.forEach((v,c)=>{ const cn = norm(c); if(cn && n.includes(cn.slice(0,Math.max(4,cn.length-2)))) best = c; });
+    return best;
+  }
+
+  /* ---- agregações ---- */
+  function monthly(recs){
+    const m = new Map();
+    for(const r of recs){
+      if(!r.q || !r.v) continue;
+      const k = mkOf(r); const e = m.get(k) || {v:0,q:0};
+      e.v += r.v; e.q += r.q; m.set(k,e);
+    }
+    return Array.from(m.entries()).sort((a,b)=>a[0]<b[0]?-1:1).map(([k,e])=>({k, v:e.v, q:e.q, p:e.q>0?e.v/e.q:null}));
+  }
+  function byForn(recs){
+    const m = new Map();
+    for(const r of recs){
+      if(!r.q || !r.v) continue;
+      const e = m.get(r.forn) || {forn:r.forn, v:0, q:0, last:-1, lastP:null, n:new Set()};
+      e.v += r.v; e.q += r.q; e.n.add(r.n);
+      if(r.day>e.last){ e.last = r.day; e.lastP = r.v/r.q; }
+      m.set(r.forn,e);
+    }
+    return Array.from(m.values()).map(e=>({...e, p:e.q>0?e.v/e.q:null}));
+  }
+  const pct = (a,b) => (b>0 ? ((a-b)/b*100) : null);
+  const pctTxt = x => x==null ? '—' : (x>0?'▲ ':'▼ ')+Math.abs(x).toFixed(1).replace('.',',')+'%';
+  const tbl = (head, rows) => '<table class="as-tbl"><thead><tr>'+head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  const note = t => '<div class="as-note">'+t+'</div>';
+  const nome = g => '<b>'+esc(g.gen)+'</b> <span class="as-tag">'+esc(g.cat)+'</span>';
+  const others = (list, skip) => list.length>1 ? note('Achei também: '+list.filter(x=>x!==skip).slice(0,4).map(x=>esc(x.gen)).join(' · ')+'. Escreva o nome mais completo se for outro.') : '';
+
+  /* ---- respostas ---- */
+  function ajuda(){
+    return 'Oi! Eu respondo com os números do painel. Pode perguntar do jeito que falar, por exemplo:<ul class="as-ul">'+
+      '<li><i>preço da dipirona</i></li><li><i>comparar fornecedores de oxigênio líquido</i></li>'+
+      '<li><i>quanto gastei com luva em 2026</i></li><li><i>evolução do preço do cloreto de sódio</i></li>'+
+      '<li><i>top 10 medicamentos</i> ou <i>maiores fornecedores</i></li><li><i>consumo de soro</i></li>'+
+      '<li><i>gasto por categoria</i></li></ul>';
+  }
+  function respPreco(g, p){
+    const recs = g.recs.filter(r=>inPeriod(r,p)); const ms = monthly(recs);
+    if(!ms.length) return 'Não achei compras de <b>'+esc(g.gen)+'</b> em '+perLabel(p)+'.';
+    const last = ms[ms.length-1], prev = ms.length>1 ? ms[ms.length-2] : null;
+    const tv = ms.reduce((s,x)=>s+x.v,0), tq = ms.reduce((s,x)=>s+x.q,0), avg = tq>0?tv/tq:null;
+    const ps = ms.map(x=>x.p).filter(x=>x!=null), min = Math.min(...ps), max = Math.max(...ps);
+    const fs = byForn(recs).filter(f=>f.p!=null).sort((a,b)=>a.p-b.p);
+    let h = nome(g)+'<div class="as-big">'+brl(last.p)+' <small>por unidade em '+mkLabel(last.k)+'</small></div>';
+    h += '<ul class="as-ul">';
+    if(prev) h += '<li>Mês anterior ('+mkLabel(prev.k)+'): '+brl(prev.p)+' → '+pctTxt(pct(last.p,prev.p))+'</li>';
+    h += '<li>Preço médio ('+perLabel(p)+'): <b>'+brl(avg)+'</b> · menor mês '+brl(min)+' · maior mês '+brl(max)+'</li>';
+    h += '<li>Comprado: '+fmtInt(Math.round(tq))+' un. · gasto total '+brl(tv)+'</li>';
+    if(fs.length>1) h += '<li>Mais barato: <b>'+esc(fs[0].forn)+'</b> ('+brl(fs[0].p)+') · mais caro: '+esc(fs[fs.length-1].forn)+' ('+brl(fs[fs.length-1].p)+')</li>';
+    else if(fs.length===1) h += '<li>Único fornecedor: '+esc(fs[0].forn)+'</li>';
+    h += '</ul>';
+    return h + note('Preço = valor negociado ÷ quantidade. Pergunte “comparar fornecedores de …” para ver todos.');
+  }
+  function respComparar(g, p){
+    const recs = g.recs.filter(r=>inPeriod(r,p)); const fs = byForn(recs).filter(f=>f.p!=null).sort((a,b)=>a.p-b.p);
+    if(!fs.length) return 'Não achei compras de <b>'+esc(g.gen)+'</b> em '+perLabel(p)+'.';
+    if(fs.length===1) return nome(g)+'<br>Só comprei de <b>'+esc(fs[0].forn)+'</b> ('+brl(fs[0].p)+' por unidade). Sem com quem comparar.';
+    const best = fs[0].p, worst = fs[fs.length-1].p;
+    let h = nome(g)+'<div class="as-sub">Comparando '+fs.length+' fornecedores · '+perLabel(p)+'</div>';
+    h += tbl(['Fornecedor','Preço médio','Último','Qtd','Gasto'], fs.slice(0,8).map((f,i)=>[
+      (i===0?'🏆 ':'')+esc(f.forn), '<b>'+brl(f.p)+'</b>', brl(f.lastP), fmtInt(Math.round(f.q)), brl(f.v)]));
+    if(worst>best) h += note('Diferença entre o mais barato e o mais caro: <b>'+pct(worst,best).toFixed(0)+'%</b>. Economia possível se tudo fosse pelo menor preço médio: <b>'+
+      brl(fs.reduce((s,f)=>s+Math.max(0,(f.p-best)*f.q),0))+'</b>.');
+    return h + (fs.length>8 ? note('Mostrando os 8 primeiros de '+fs.length+'.') : '');
+  }
+  function respGasto(g, p){
+    const recs = g.recs.filter(r=>inPeriod(r,p)); const rr = recs.filter(r=>r.v);
+    if(!rr.length) return 'Não achei compras de <b>'+esc(g.gen)+'</b> em '+perLabel(p)+'.';
+    const tv = rr.reduce((s,r)=>s+r.v,0), tq = rr.reduce((s,r)=>s+(r.q||0),0), notas = new Set(rr.map(r=>r.n)).size;
+    const ano = new Map(); rr.forEach(r=>{ const y = dateFromDayIndex(r.day).getFullYear(); ano.set(y,(ano.get(y)||0)+r.v); });
+    const fs = byForn(rr).sort((a,b)=>b.v-a.v).slice(0,3);
+    let h = nome(g)+'<div class="as-big">'+brl(tv)+' <small>gastos em '+perLabel(p)+'</small></div><ul class="as-ul">'+
+      '<li>'+fmtInt(Math.round(tq))+' unidades em '+fmtInt(notas)+' nota(s)</li>';
+    if(ano.size>1) h += '<li>Por ano: '+Array.from(ano.entries()).sort().map(([y,v])=>y+': '+brl(v)).join(' · ')+'</li>';
+    h += '<li>Mais comprado de: '+fs.map(f=>esc(f.forn)+' ('+brl(f.v)+')').join(' · ')+'</li></ul>';
+    return h;
+  }
+  function respEvolucao(g, p){
+    const ms = monthly(g.recs.filter(r=>inPeriod(r,p))).slice(-12);
+    if(!ms.length) return 'Não achei compras de <b>'+esc(g.gen)+'</b> em '+perLabel(p)+'.';
+    return nome(g)+'<div class="as-sub">Mês a mês (últimos '+ms.length+')</div>'+
+      tbl(['Mês','Preço unit.','Variação','Qtd','Gasto'], ms.map((x,i)=>[mkLabel(x.k), brl(x.p), i? pctTxt(pct(x.p,ms[i-1].p)) : '—', fmtInt(Math.round(x.q)), brl(x.v)]));
+  }
+  function respConsumo(words, ix, p){
+    const hits = ALL_CONSUMO.filter(c=>{ const s = norm(c.gen+' '+(c.marcas||[]).join(' ')); return words.length && words.every(w=>s.includes(w)); });
+    if(!hits.length) return 'Não achei consumo registrado com esse nome. Tente só o nome principal (ex.: “consumo de soro”).';
+    const tot = new Map();
+    hits.forEach(c=>{ const per = String(c.pmin||'').slice(0,6); if(!/^\d{6}$/.test(per)) return;
+      const k = per.slice(0,4)+'-'+per.slice(4); if(p.year && +per.slice(0,4)!==p.year) return;
+      tot.set(k,(tot.get(k)||0)+(c.qty||0)); });
+    if(!tot.size) return 'Achei o produto, mas sem período no consumo.';
+    const gensKeys = new Set(hits.map(c=>norm(c.gen)));
+    const buy = new Map();
+    gensKeys.forEach(gk=>{ const g = ix.gens.get(gk); if(g) g.recs.forEach(r=>{ if(r.q){ const k = mkOf(r); buy.set(k,(buy.get(k)||0)+r.q); } }); });
+    const rows = Array.from(tot.entries()).sort().slice(-8).map(([k,q])=>[mkLabel(k), fmtInt(Math.round(q)), buy.has(k)?fmtInt(Math.round(buy.get(k))):'—']);
+    const nomes = Array.from(new Set(hits.map(c=>c.gen))).slice(0,3).map(esc).join(' · ');
+    return '<b>'+nomes+'</b><div class="as-sub">Consumo × compra por mês</div>'+tbl(['Mês','Consumido','Comprado'], rows)+
+      note('Consumo e compra podem usar unidades diferentes (ex.: gotas × frasco). Use como referência.');
+  }
+  function respTopInsumos(p, cat, ix){
+    const m = new Map();
+    ix.gens.forEach(g=>{ if(cat && g.cat!==cat) return; const v = g.recs.filter(r=>inPeriod(r,p)).reduce((s,r)=>s+(r.v||0),0); if(v>0) m.set(g,v); });
+    const rows = Array.from(m.entries()).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    if(!rows.length) return 'Sem compras para esse filtro.';
+    return '<div class="as-sub">Top 10 insumos'+(cat?' de '+esc(cat):'')+' · '+perLabel(p)+'</div>'+tbl(['#','Insumo','Gasto'], rows.map(([g,v],i)=>[i+1, esc(g.gen), '<b>'+brl(v)+'</b>']));
+  }
+  function respTopForn(p, ix){
+    const rows = Array.from(ix.forns.values()).map(f=>[f, f.recs.filter(r=>inPeriod(r,p)).reduce((s,r)=>s+(r.v||0),0)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,10);
+    const tot = rows.reduce((s,x)=>s+x[1],0);
+    return '<div class="as-sub">Maiores fornecedores · '+perLabel(p)+'</div>'+tbl(['#','Fornecedor','Gasto','% do top 10'], rows.map(([f,v],i)=>[i+1, esc(f.name), '<b>'+brl(v)+'</b>', (v/tot*100).toFixed(0)+'%']));
+  }
+  function respForn(f, p){
+    const recs = f.recs.filter(r=>inPeriod(r,p)).filter(r=>r.v); if(!recs.length) return 'Sem compras de <b>'+esc(f.name)+'</b> em '+perLabel(p)+'.';
+    const tv = recs.reduce((s,r)=>s+r.v,0), notas = new Set(recs.map(r=>r.n)).size;
+    const cat = new Map(), ins = new Map();
+    recs.forEach(r=>{ cat.set(r.cat,(cat.get(r.cat)||0)+r.v); ins.set(r.gen,(ins.get(r.gen)||0)+r.v); });
+    return '<b>'+esc(f.name)+'</b><div class="as-big">'+brl(tv)+' <small>em '+perLabel(p)+'</small></div><ul class="as-ul">'+
+      '<li>'+fmtInt(notas)+' nota(s) · '+fmtInt(ins.size)+' insumo(s) diferentes</li>'+
+      '<li>Segmentos: '+Array.from(cat.entries()).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([c,v])=>esc(c)+' '+(v/tv*100).toFixed(0)+'%').join(' · ')+'</li></ul>'+
+      '<div class="as-sub">Mais comprados dele</div>'+tbl(['Insumo','Gasto'], Array.from(ins.entries()).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([g,v])=>[esc(g), brl(v)]));
+  }
+  function respCategorias(p, cat, ix){
+    const m = new Map(), top = new Map();
+    ix.gens.forEach(g=>g.recs.forEach(r=>{ if(!inPeriod(r,p)||!r.v) return; m.set(r.cat,(m.get(r.cat)||0)+r.v);
+      const t = top.get(r.cat)||new Map(); t.set(r.forn,(t.get(r.forn)||0)+r.v); top.set(r.cat,t); }));
+    const tot = Array.from(m.values()).reduce((s,v)=>s+v,0);
+    let rows = Array.from(m.entries()).sort((a,b)=>b[1]-a[1]);
+    if(cat) rows = rows.filter(([c])=>c===cat);
+    return '<div class="as-sub">Gasto por segmento · '+perLabel(p)+'</div>'+tbl(['Segmento','Gasto','%','Maior fornecedor'], rows.map(([c,v])=>{
+      const t = Array.from(top.get(c).entries()).sort((a,b)=>b[1]-a[1])[0]; return [esc(c), '<b>'+brl(v)+'</b>', (v/tot*100).toFixed(1).replace('.',',')+'%', esc(t[0])]; }));
+  }
+
+  function answer(q){
+    if(!ALL_RECORDS.length) return 'Os dados ainda estão carregando. Tente de novo em alguns segundos.';
+    const ix = index(), p = parse(q);
+    if(!p.n || p.has('ajuda','help','o que voce faz','como funciona') || /^(oi|ola|opa|bom dia|boa tarde|boa noite|e ai)$/.test(p.n)) return ajuda();
+    const cat = findCat(p.n, ix);
+    const catWord = cat ? norm(cat).split(' ')[0].slice(0,Math.max(4,norm(cat).length-2)) : null;
+    const wantTop0 = p.has('top ','maiores','maior ','ranking','principais');
+    const words = p.words.filter(w=>!(wantTop0 && /^\d+$/.test(w))).filter(w=>!(catWord && w.startsWith(catWord.slice(0,4)) && cat && norm(cat).includes(w.slice(0,4))));
+    const wantTop = p.has('top ','maiores','maior ','mais caro','mais comprado','ranking','principais','mais gast');
+    const wantForn = p.has('fornecedor');
+    if(p.has('segmento','categoria') && !words.length) return respCategorias(p, cat, ix);
+    if(cat && !words.length && !wantTop && !wantForn) return respCategorias(p, cat, ix);
+    if(wantTop && !words.length) return wantForn ? respTopForn(p, ix) : respTopInsumos(p, cat, ix);
+    if(p.has('consumo','consumi','consumid')) return respConsumo(p.words, ix, p);
+    const gens = findGens(words, ix), forns = words.length ? findForns(words, ix) : [];
+    const wantComp = p.has('compar','versus',' vs ','barato','barata','melhor preco','quem vende','quem tem','entre fornecedor','por fornecedor');
+    if(forns.length && (!gens.length || (wantForn && !wantComp))) return respForn(forns[0], p);
+    if(!gens.length){
+      return 'Não achei nada com “'+esc(words.join(' ')||q)+'”. Tente só o nome principal (ex.: <i>dipirona</i>) ou o nome do fornecedor. Digite <b>ajuda</b> para ver exemplos.';
+    }
+    const g = gens[0]; let h;
+    if(p.has('evolu','mes a mes','historico','ao longo','variacao','subiu','aumentou')) h = respEvolucao(g, p);
+    else if(wantComp) h = respComparar(g, p);
+    else if(p.has('gast','total','compramos','comprei','compra de','quanto compr')) h = respGasto(g, p);
+    else h = respPreco(g, p);
+    return h + others(gens, g);
+  }
+
+  /* ---- interface ---- */
+  function build(){
+    const fab = document.createElement('button');
+    fab.className = 'as-fab'; fab.type = 'button'; fab.setAttribute('aria-label','Abrir assistente');
+    fab.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12Z"/></svg><span class="as-dot"></span>';
+    const box = document.createElement('div');
+    box.className = 'as-box'; box.setAttribute('role','dialog'); box.setAttribute('aria-label','Assistente de Compras');
+    box.innerHTML = '<div class="as-head"><div><b>Assistente de Compras</b><span><i class="as-on"></i> pergunte do seu jeito</span></div><button type="button" class="as-x" aria-label="Fechar">×</button></div>'+
+      '<div class="as-msgs" id="asMsgs"></div>'+
+      '<div class="as-chips" id="asChips"></div>'+
+      '<form class="as-form" id="asForm"><input id="asInput" type="text" placeholder="Ex.: preço da dipirona" autocomplete="off" maxlength="200"><button type="submit" class="as-send" aria-label="Enviar">➤</button></form>';
+    document.body.appendChild(fab); document.body.appendChild(box);
+    const msgs = box.querySelector('#asMsgs'), input = box.querySelector('#asInput'), chips = box.querySelector('#asChips');
+    const add = (cls, html) => { const d = document.createElement('div'); d.className = 'as-m '+cls; d.innerHTML = html; msgs.appendChild(d); msgs.scrollTop = msgs.scrollHeight; return d; };
+    ['Preço da dipirona','Comparar fornecedores de oxigênio líquido','Maiores fornecedores','Gasto por categoria','Top 10 medicamentos'].forEach(t=>{
+      const b = document.createElement('button'); b.type='button'; b.textContent = t; b.addEventListener('click', ()=>ask(t)); chips.appendChild(b); });
+    function ask(q){
+      q = (q||'').trim(); if(!q) return;
+      add('me', esc(q)); input.value = '';
+      const typing = add('bot as-typing', '<span></span><span></span><span></span>');
+      setTimeout(()=>{
+        let html; try{ html = answer(q); }catch(e){ console.error(e); html = 'Deu um problema para montar essa resposta. Tente de outro jeito.'; }
+        typing.className = 'as-m bot'; typing.innerHTML = html; msgs.scrollTop = msgs.scrollHeight;
+      }, 380);
+    }
+    let first = true;
+    const open = on => { box.classList.toggle('open', on); fab.classList.toggle('on', on);
+      if(on){ if(first){ first = false; add('bot', ajuda()); } setTimeout(()=>input.focus(), 120); } };
+    fab.addEventListener('click', ()=>open(!box.classList.contains('open')));
+    box.querySelector('.as-x').addEventListener('click', ()=>open(false));
+    box.querySelector('#asForm').addEventListener('submit', e=>{ e.preventDefault(); ask(input.value); });
+    document.addEventListener('keydown', e=>{ if(e.key==='Escape') open(false); });
+    window.__assistente = { answer };
+  }
+  if(document.body) build(); else document.addEventListener('DOMContentLoaded', build);
 })();
 </script>
 </body>
