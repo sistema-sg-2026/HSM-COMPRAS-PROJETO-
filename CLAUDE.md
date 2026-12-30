@@ -22,7 +22,7 @@ Painel web da Central de Compras. **Está em uso**: a prioridade absoluta é nã
 ## Banco
 
 - Tabelas: `lotes` (dados), `leitores` e `admins` (listas de e-mail). RLS ligado nas três.
-- **Leitura de `lotes` é pública** (`anon`), por decisão de 08/10/2026. Escrita/remoção só para admins logados (Supabase Auth).
+- **Leitura de `lotes` fechada** (30/12/2026, migration `20261230180000_leitura_so_logados.sql`): só quem está logado e consta em `leitores` ou `admins` lê; `anon` não tem acesso. Escrita/remoção só para admins logados (Supabase Auth). Para liberar alguém só para ver: `insert into leitores values ('email')` e criar o usuário no Auth.
 - Há uma melhoria de performance pronta e **não aplicada**: `supabase/pendentes/2026-10-08_rls_initplan.sql`.
 - Depois de qualquer mudança de policy, rode `supabase/tests/permissoes.sql` e abra o painel como anônimo e como admin.
 
