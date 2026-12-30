@@ -26,6 +26,8 @@ Painel web da Central de Compras. **Está em uso**: a prioridade absoluta é nã
 - Há uma melhoria de performance pronta e **não aplicada**: `supabase/pendentes/2026-10-08_rls_initplan.sql`.
 - Depois de qualquer mudança de policy, rode `supabase/tests/permissoes.sql` e abra o painel como anônimo e como admin.
 
+- **Logins-modelo** (`acessos_modelo`, migration `20261230200000`): um admin e um visualizador compartilhados; entram só na tela "Criar meu acesso" (RPC `criar_meu_acesso`) e geram conta individual `usuario@painel.hsm`. As senhas dos modelos ficam só no Supabase Auth, nunca no Git.
+
 ## Fluxo seguro de alteração
 
 1. Entender o pedido e listar o que pode quebrar (upload mensal, exportações, login de admin).

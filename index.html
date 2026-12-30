@@ -776,6 +776,7 @@ table.detail td, table.alerts td, table.batches td{ padding:8px 9px; }
 .as-send:hover{ background:var(--teal-dark); transform:scale(1.1); } .as-send:active{ transform:scale(.9); }
 @media (max-width:520px){ .as-box{ right:8px; left:8px; width:auto; bottom:116px; } .as-fab{ right:14px; } }
 @media print{ .as-fab, .as-box{ display:none !important; } }
+.ov-hint{ background:var(--teal-pale); color:var(--teal-dark); border-radius:14px; padding:10px 14px; font-size:13px; line-height:1.45; margin-bottom:12px; }
 </style>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://ioephnjmzwlypnvbtlpl.supabase.co; worker-src blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%236E1B16%27/%3E%3Cpath d=%27M16 5c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 2 3 0z%27 fill=%27%23fff%27/%3E%3C/svg%3E">
@@ -790,7 +791,7 @@ table.detail td, table.alerts td, table.batches td{ padding:8px 9px; }
     <img class="login-logo" id="loginLogo" alt="Hospital São Marcos">
     <div class="login-title">Painel de Compras</div>
     <form id="loginForm">
-      <label>Usuário<input type="email" id="loginEmail" autocomplete="username" placeholder="seu e-mail de acesso" required></label>
+      <label>Usuário<input type="text" id="loginEmail" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Digite seu usuário" required></label>
       <label>Senha<span class="pw-wrap"><input type="password" id="loginPass" autocomplete="current-password" required><button type="button" class="pw-eye" id="loginEye" aria-label="Mostrar ou ocultar a senha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></button></span></label>
       <button class="btn login-go" type="submit">Entrar <span aria-hidden="true">›</span></button>
       <a href="#" id="linkForgot">Primeiro acesso / esqueci a senha</a>
@@ -801,8 +802,15 @@ table.detail td, table.alerts td, table.batches td{ padding:8px 9px; }
       <button class="btn" type="submit">Enviar link para definir senha</button>
       <a href="#" id="linkBack">Voltar</a>
     </form>
+    <form id="meuAcessoForm" style="display:none;">
+      <div class="ov-hint"><b>Bem-vindo!</b> Crie o seu usuário e a sua senha. Nos próximos acessos você entra com eles.</div>
+      <label>Novo usuário<input type="text" id="novoUsuario" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex.: maria.silva" required></label>
+      <label>Nova senha (mín. 8 caracteres)<input type="password" id="novaSenha1" autocomplete="new-password" required></label>
+      <label>Repita a senha<input type="password" id="novaSenha2" autocomplete="new-password" required></label>
+      <button class="btn login-go" type="submit">Criar meu acesso <span aria-hidden="true">›</span></button>
+    </form>
     <form id="newPassForm" style="display:none;">
-      <label>Nova senha (mín. 12 caracteres)<input type="password" id="newPass" autocomplete="new-password" required></label>
+      <label>Nova senha (mín. 8 caracteres)<input type="password" id="newPass" autocomplete="new-password" required></label>
       <button class="btn" type="submit">Salvar senha</button>
     </form>
     <div id="loginMsg" class="ov-msg"></div>
@@ -1298,6 +1306,7 @@ function showLogin(msg, mode){
   mode = mode || 'login';
   document.getElementById('loginForm').style.display = mode==='login' ? '' : 'none';
   document.getElementById('recoverForm').style.display = mode==='recover' ? '' : 'none';
+  document.getElementById('meuAcessoForm').style.display = 'none';
   document.getElementById('loginMsg').textContent = msg || '';
   showOverlay('loginOverlay', true);
   document.body.classList.remove('is-admin');
@@ -1461,13 +1470,25 @@ async function bootAuth(){
     if(fe.net) showStatus(fe.text, true); else showLogin(fe.text);
   }
 }
+/* usuário simples (ex.: Admin2020) vira e-mail interno; quem digitar um e-mail de verdade continua entrando */
+function usuarioParaEmail(v){ v = String(v||'').trim().toLowerCase(); return v.includes('@') ? v : v + '@painel.hsm'; }
+const nomeUsuario = e => String(e||'').replace(/@painel\.hsm$/i,'');
+function showCriarAcesso(){
+  showOverlay('statusOverlay', false);
+  showOverlay('loginOverlay', true);
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('recoverForm').style.display = 'none';
+  document.getElementById('newPassForm').style.display = 'none';
+  document.getElementById('meuAcessoForm').style.display = '';
+  document.getElementById('loginMsg').textContent = '';
+}
 function wireAuthUI(){
   const $ = id => document.getElementById(id);
   $('loginForm').addEventListener('submit', async ev=>{
     ev.preventDefault();
     $('loginMsg').textContent = 'Entrando…';
     try{
-      const { error } = await sb.auth.signInWithPassword({ email: $('loginEmail').value.trim(), password: $('loginPass').value });
+      const { error } = await sb.auth.signInWithPassword({ email: usuarioParaEmail($('loginEmail').value), password: $('loginPass').value });
       if(error) throw error;
       $('loginPass').value = '';
       await startApp();
@@ -1475,6 +1496,21 @@ function wireAuthUI(){
       const fe = friendlyError(e);
       if(fe.net){ showStatus(fe.text, true); } else { $('loginMsg').textContent = fe.text; }
     }
+  });
+  $('meuAcessoForm').addEventListener('submit', async ev=>{
+    ev.preventDefault();
+    const u = $('novoUsuario').value.trim(), s1 = $('novaSenha1').value, s2 = $('novaSenha2').value;
+    if(s1 !== s2){ $('loginMsg').textContent = 'As senhas não são iguais.'; return; }
+    $('loginMsg').textContent = 'Criando seu acesso…';
+    try{
+      const { error } = await sb.rpc('criar_meu_acesso', { p_usuario: u, p_senha: s1 });
+      if(error) throw error;
+      const r = await sb.auth.signInWithPassword({ email: usuarioParaEmail(u), password: s1 });
+      if(r.error) throw r.error;
+      ['novoUsuario','novaSenha1','novaSenha2'].forEach(id=>$(id).value='');
+      $('meuAcessoForm').style.display = 'none';
+      await startApp();
+    }catch(e){ $('loginMsg').textContent = (e && e.message) ? String(e.message).replace(/^.*?:\s*/,'') : friendlyError(e).text; }
   });
   $('linkForgot').addEventListener('click', e=>{ e.preventDefault(); showLogin('', 'recover'); });
   $('linkCancel').addEventListener('click', e=>{ e.preventDefault(); if(USER_EMAIL) showOverlay('loginOverlay', false); });
@@ -1492,7 +1528,7 @@ function wireAuthUI(){
   $('newPassForm').addEventListener('submit', async ev=>{
     ev.preventDefault();
     const p = $('newPass').value;
-    if(p.length < 12){ $('loginMsg').textContent = 'Use ao menos 12 caracteres.'; return; }
+    if(p.length < 8){ $('loginMsg').textContent = 'Use ao menos 8 caracteres.'; return; }
     try{
       const { error } = await sb.auth.updateUser({ password: p });
       if(error) throw error;
@@ -1505,7 +1541,7 @@ function wireAuthUI(){
   $('btnChangePass').addEventListener('click', ()=>{
     showOverlay('loginOverlay', true);
     $('loginForm').style.display = 'none'; $('recoverForm').style.display = 'none'; $('newPassForm').style.display = '';
-    $('loginMsg').textContent = 'Escolha uma senha longa e só sua (uma frase com 12 ou mais caracteres).';
+    $('loginMsg').textContent = 'Escolha uma senha só sua (8 ou mais caracteres; quanto maior, melhor).';
   });
   $('btnLogout').addEventListener('click', async ()=>{ try{ await sb.auth.signOut(); }catch(e){} location.reload(); });
   // dados mudam em outro navegador (upload/remoção do admin): recarrega ao voltar para a aba
@@ -1547,6 +1583,7 @@ async function startApp(){
     USER_EMAIL = user ? (user.email || '').toLowerCase() : '';
     IS_ADMIN = false;
     if(!user){ resetMemory(); showOverlay('statusOverlay', false); showLogin(''); return; }
+    try{ const m = await sb.rpc('sou_acesso_modelo'); if(m && m.data === true){ resetMemory(); showCriarAcesso(); return; } }catch(_){}
     if(user){
       const adm = await sb.from('admins').select('email').maybeSingle();
       if(adm.error) throw adm.error;
@@ -1564,7 +1601,7 @@ async function startApp(){
   showOverlay('statusOverlay', false);
   document.body.classList.toggle('is-admin', IS_ADMIN);
   document.getElementById('userLabel').innerHTML = '<span style="overflow-wrap:anywhere"></span>' + (IS_ADMIN ? '<br><b>Administrador</b>' : (USER_EMAIL ? '<br>Somente leitura' : '<b>Acesso público</b>'));
-  document.getElementById('userLabel').firstChild.textContent = USER_EMAIL;
+  document.getElementById('userLabel').firstChild.textContent = nomeUsuario(USER_EMAIL);
   document.getElementById('btnLogout').style.display = USER_EMAIL ? '' : 'none';
   document.getElementById('btnChangePass').style.display = USER_EMAIL ? '' : 'none';
   document.getElementById('btnAdminLogin').style.display = USER_EMAIL ? 'none' : '';

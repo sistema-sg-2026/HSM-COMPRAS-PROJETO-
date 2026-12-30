@@ -35,3 +35,12 @@ Botão redondo no canto inferior direito do painel. Responde perguntas em portug
 ## Quem pode ver o painel
 
 O painel exige login. Para dar acesso só de leitura a alguém: (1) adicione o e-mail na tabela `leitores` (SQL: `insert into public.leitores values ('email@dominio.com');`); (2) a pessoa abre o painel e usa **Primeiro acesso / esqueci a senha** para criar a senha. Quem não está em `leitores` nem em `admins` entra mas não vê dados.
+
+## Logins-modelo (primeiro acesso)
+
+Existem dois logins-modelo, um de **administrador** (edita: envia e apaga lotes) e um de **visualizador** (só vê). Quem entra com um deles cai na tela **Criar meu acesso**, escolhe o próprio usuário e senha (mín. 8 caracteres) e passa a usar a conta individual; o login-modelo continua valendo para a próxima pessoa. Os modelos sozinhos não leem nem gravam dados.
+
+- As senhas dos modelos **não ficam no Git**: o responsável as passa às pessoas por fora e pode trocá-las no Supabase (Authentication > Users).
+- Contas individuais viram e-mail interno `usuario@painel.hsm` (o painel completa sozinho).
+- Para bloquear alguém: apague o usuário em Authentication > Users (ou tire de `admins`/`leitores`).
+- Quem tem a senha do modelo de administrador consegue criar contas de administrador: compartilhe só com quem precisa.
